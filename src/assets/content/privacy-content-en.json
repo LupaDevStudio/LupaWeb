@@ -1,1 +1,122 @@
-{}
+{
+    "default": {
+        "lastUpdated": "December 20, 2026",
+        "introduction": [
+            "At LupaDevStudio, we care deeply about your privacy. This privacy policy explains how <b>{game}</b> handles your information.",
+            "In short: <b>{game} does not collect, store or share any personal data.</b>"
+        ],
+        "sections": [
+            {
+                "title": "Data collected",
+                "paragraphs": [
+                    "{game} does not collect any personal data. The app does not ask you to create an account and does not record your name, email address, location or any identifier that could be used to identify you."
+                ]
+            },
+            {
+                "title": "Data stored on your device",
+                "paragraphs": [
+                    "So that you can pick up your game where you left off, some information is stored only on your device:"
+                ],
+                "list": [
+                    "your progress in the game;",
+                    "your settings (language, sound, etc.)."
+                ]
+            },
+            {
+                "title": "Where this data goes",
+                "paragraphs": [
+                    "This data is never sent to LupaDevStudio or to any third party. It is deleted when you uninstall the app."
+                ]
+            },
+            {
+                "title": "Sharing with third parties",
+                "paragraphs": [
+                    "{game} does not contain any tracking or analytics tools. No data is sold, rented or shared with third parties."
+                ]
+            },
+            {
+                "title": "Children's privacy",
+                "paragraphs": [
+                    "{game} may be used by children. Since the app does not collect any personal data, no information about children is collected."
+                ]
+            },
+            {
+                "title": "Changes to this policy",
+                "paragraphs": [
+                    "We may update this privacy policy. The date of the last update is shown at the top of this page."
+                ]
+            }
+        ]
+    },
+    "geozzle": {
+        "lastUpdated": "December 20, 2026",
+        "introduction": [
+            "At LupaDevStudio, we care deeply about your privacy. This privacy policy explains how <b>{game}</b> handles your information.",
+            "In short: <b>{game} does not require an account and does not collect your name, email address or location.</b> The app uses a random player ID for the global leaderboard and shows ads provided by Google AdMob."
+        ],
+        "sections": [
+            {
+                "title": "Data stored on your device",
+                "paragraphs": [
+                    "So that you can pick up your game where you left off, some information is stored on your device:"
+                ],
+                "list": [
+                    "your progress in the game and your best score;",
+                    "your settings (language, sound, etc.);",
+                    "a random player ID, created on first launch, which is linked neither to your identity nor to your device;",
+                    "clues that have already been downloaded, kept temporarily so you can play faster and offline."
+                ]
+            },
+            {
+                "title": "Global leaderboard",
+                "paragraphs": [
+                    "To appear on the global leaderboard, {game} sends your best score and your random player ID to our server, hosted by Supabase. On the leaderboard, players only appear as an encrypted form of this ID: no name or nickname is displayed."
+                ]
+            },
+            {
+                "title": "Online backup",
+                "paragraphs": [
+                    "If you use the progress export feature in the settings, a copy of your game data (progress, score and settings) is sent to our server and linked to your player ID. It is used only to restore your game on another device. Only someone who knows this ID can retrieve the backup: do not share it."
+                ]
+            },
+            {
+                "title": "Advertising",
+                "paragraphs": [
+                    "{game} is free and funded by ads provided by Google AdMob. To display ads and measure their effectiveness, Google may collect information such as your device's advertising ID, your IP address and technical data about your device.",
+                    "Where required by law, particularly in the European Union, your consent is requested on first launch. Without this consent, only non-personalized ads are shown. On iOS, the app asks for your permission before any ad tracking. You can also reset or limit the advertising ID in your device settings.",
+                    "To learn more, see <a href=\"https://policies.google.com/technologies/partner-sites\">how Google uses information from sites or apps that use its services</a>."
+                ]
+            },
+            {
+                "title": "Game clues",
+                "paragraphs": [
+                    "Clues about countries are downloaded from Wikidata, the free knowledge base of the Wikimedia Foundation. These requests contain no information about you, but as with any website, your IP address is visible to Wikimedia. To learn more, see <a href=\"https://foundation.wikimedia.org/wiki/Policy:Privacy_policy\">its privacy policy</a>."
+                ]
+            },
+            {
+                "title": "Sharing with third parties",
+                "paragraphs": [
+                    "No data is sold or rented. Apart from the services required for the app to work, listed above (Supabase, Google AdMob, Sentry and Wikidata), no data is shared with third parties."
+                ]
+            },
+            {
+                "title": "Retention and deletion",
+                "paragraphs": [
+                    "Data stored on your device is deleted when you uninstall the app. Your leaderboard score and any online backup remain on our server. To have them deleted, contact us with your player ID, shown in the game settings."
+                ]
+            },
+            {
+                "title": "Children's privacy",
+                "paragraphs": [
+                    "{game} may be used by children. The app does not ask them for any personal information. As for all players, ads are shown and Google may collect the technical information described above."
+                ]
+            },
+            {
+                "title": "Changes to this policy",
+                "paragraphs": [
+                    "We may update this privacy policy. The date of the last update is shown at the top of this page."
+                ]
+            }
+        ]
+    }
+}

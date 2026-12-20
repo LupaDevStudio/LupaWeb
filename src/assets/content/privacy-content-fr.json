@@ -1,1 +1,122 @@
-{}
+{
+    "default": {
+        "lastUpdated": "20 décembre 2026",
+        "introduction": [
+            "Chez LupaDevStudio, nous attachons une grande importance au respect de votre vie privée. Cette politique de confidentialité explique comment <b>{game}</b> traite vos informations.",
+            "En résumé : <b>{game} ne collecte, ne stocke et ne partage aucune donnée personnelle.</b>"
+        ],
+        "sections": [
+            {
+                "title": "Données collectées",
+                "paragraphs": [
+                    "{game} ne collecte aucune donnée personnelle. L'application ne vous demande pas de créer de compte et n'enregistre ni votre nom, ni votre adresse e-mail, ni votre position, ni aucun identifiant permettant de vous identifier."
+                ]
+            },
+            {
+                "title": "Données stockées sur votre appareil",
+                "paragraphs": [
+                    "Pour vous permettre de reprendre votre partie, certaines informations sont enregistrées uniquement sur votre appareil :"
+                ],
+                "list": [
+                    "votre progression dans le jeu ;",
+                    "vos paramètres (langue, son, etc.)."
+                ]
+            },
+            {
+                "title": "Où vont ces données",
+                "paragraphs": [
+                    "Ces données ne sont jamais transmises à LupaDevStudio ni à des tiers. Elles sont supprimées lorsque vous désinstallez l'application."
+                ]
+            },
+            {
+                "title": "Partage avec des tiers",
+                "paragraphs": [
+                    "{game} ne contient aucun outil de suivi ni de mesure d'audience. Aucune donnée n'est vendue, louée ou partagée avec des tiers."
+                ]
+            },
+            {
+                "title": "Protection des enfants",
+                "paragraphs": [
+                    "{game} peut être utilisé par des enfants. Comme l'application ne collecte aucune donnée personnelle, aucune information concernant des enfants n'est recueillie."
+                ]
+            },
+            {
+                "title": "Modifications de cette politique",
+                "paragraphs": [
+                    "Nous pouvons mettre à jour cette politique de confidentialité. La date de la dernière mise à jour est indiquée en haut de cette page."
+                ]
+            }
+        ]
+    },
+    "geozzle": {
+        "lastUpdated": "20 décembre 2026",
+        "introduction": [
+            "Chez LupaDevStudio, nous attachons une grande importance au respect de votre vie privée. Cette politique de confidentialité explique comment <b>{game}</b> traite vos informations.",
+            "En résumé : <b>{game} ne vous demande aucun compte et ne collecte ni votre nom, ni votre adresse e-mail, ni votre position.</b> L'application utilise un identifiant de joueur aléatoire pour le classement mondial et affiche des publicités fournies par Google AdMob."
+        ],
+        "sections": [
+            {
+                "title": "Données stockées sur votre appareil",
+                "paragraphs": [
+                    "Pour vous permettre de reprendre votre partie, certaines informations sont enregistrées sur votre appareil :"
+                ],
+                "list": [
+                    "votre progression dans le jeu et votre meilleur score ;",
+                    "vos paramètres (langue, son, etc.) ;",
+                    "un identifiant de joueur aléatoire, créé au premier lancement, qui n'est lié ni à votre identité ni à votre appareil ;",
+                    "les indices déjà téléchargés, conservés temporairement pour jouer plus vite et hors connexion."
+                ]
+            },
+            {
+                "title": "Classement mondial",
+                "paragraphs": [
+                    "Pour apparaître dans le classement mondial, {game} envoie votre meilleur score et votre identifiant de joueur aléatoire à notre serveur, hébergé par Supabase. Dans le classement, les joueurs n'apparaissent que sous une forme chiffrée de cet identifiant : aucun nom ni pseudonyme n'est affiché."
+                ]
+            },
+            {
+                "title": "Sauvegarde en ligne",
+                "paragraphs": [
+                    "Si vous utilisez l'exportation de votre progression depuis les paramètres, une copie de vos données de jeu (progression, score et paramètres) est envoyée à notre serveur et associée à votre identifiant de joueur. Elle sert uniquement à restaurer votre partie sur un autre appareil. Seule une personne qui connaît cet identifiant peut récupérer la sauvegarde : ne le partagez pas."
+                ]
+            },
+            {
+                "title": "Publicités",
+                "paragraphs": [
+                    "{game} est gratuit et financé par la publicité, fournie par Google AdMob. Pour afficher les publicités et en mesurer l'efficacité, Google peut collecter des informations comme l'identifiant publicitaire de votre appareil, votre adresse IP et des données techniques sur l'appareil.",
+                    "Lorsque la loi l'exige, notamment dans l'Union européenne, votre consentement vous est demandé au premier lancement. Sans ce consentement, seules des publicités non personnalisées sont affichées. Sur iOS, l'application vous demande l'autorisation avant tout suivi publicitaire. Vous pouvez aussi réinitialiser ou limiter l'identifiant publicitaire dans les réglages de votre appareil.",
+                    "Pour en savoir plus, consultez <a href=\"https://policies.google.com/technologies/partner-sites\">la façon dont Google utilise les données des applications partenaires</a>."
+                ]
+            },
+            {
+                "title": "Indices du jeu",
+                "paragraphs": [
+                    "Les indices sur les pays sont téléchargés depuis Wikidata, la base de connaissances libre de la Wikimedia Foundation. Ces requêtes ne contiennent aucune information vous concernant, mais comme pour tout site web, votre adresse IP est visible par Wikimedia. Pour en savoir plus, consultez <a href=\"https://foundation.wikimedia.org/wiki/Policy:Privacy_policy\">sa politique de confidentialité</a>."
+                ]
+            },
+            {
+                "title": "Partage avec des tiers",
+                "paragraphs": [
+                    "Aucune donnée n'est vendue ni louée. En dehors des services nécessaires au fonctionnement de l'application, cités plus haut (Supabase, Google AdMob, Sentry et Wikidata), aucune donnée n'est partagée avec des tiers."
+                ]
+            },
+            {
+                "title": "Conservation et suppression",
+                "paragraphs": [
+                    "Les données stockées sur votre appareil sont supprimées lorsque vous désinstallez l'application. Votre score dans le classement et votre éventuelle sauvegarde en ligne restent sur notre serveur. Pour les faire supprimer, contactez-nous en indiquant votre identifiant de joueur, affiché dans les paramètres du jeu."
+                ]
+            },
+            {
+                "title": "Protection des enfants",
+                "paragraphs": [
+                    "{game} peut être utilisé par des enfants. L'application ne leur demande aucune information personnelle. Comme pour tous les joueurs, des publicités sont affichées et Google peut collecter les informations techniques décrites plus haut."
+                ]
+            },
+            {
+                "title": "Modifications de cette politique",
+                "paragraphs": [
+                    "Nous pouvons mettre à jour cette politique de confidentialité. La date de la dernière mise à jour est indiquée en haut de cette page."
+                ]
+            }
+        ]
+    }
+}

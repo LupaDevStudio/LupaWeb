@@ -79,6 +79,41 @@
         ],
         "displayImagesOrientation": "vertical"
     },
+    "thewatercompany": {
+        "id": "thewatercompany",
+        "name": "The Water Company",
+        "date": "À venir",
+        "introductionSentence": "Tracez le réseau d'eau d'une ville qui grandit !",
+        "vignetteSource": "/assets/apps_images/thewatercompany_vignette.jpg",
+        "bannerSource": "/assets/apps_images/thewatercompany/fr/banner.jpg",
+        "storyDescription": [
+            "À venir"
+        ],
+        "GooglePlayLink": "",
+        "AppStoreLink": "",
+        "installation": "",
+        "languages": [
+            "Français",
+            "Anglais"
+        ],
+        "platforms": [
+            "Android",
+            "iOS"
+        ],
+        "pegi_image": "/assets/PEGI/age-3.jpg",
+        "trailerId": "",
+        "displayImages": [
+            "/assets/apps_images/thewatercompany/fr/01-ville.jpg",
+            "/assets/apps_images/thewatercompany/fr/02-reseau.jpg",
+            "/assets/apps_images/thewatercompany/fr/03-pression.jpg",
+            "/assets/apps_images/thewatercompany/fr/04-egouts.jpg",
+            "/assets/apps_images/thewatercompany/fr/05-inspection.jpg",
+            "/assets/apps_images/thewatercompany/fr/06-courbes.jpg",
+            "/assets/apps_images/thewatercompany/fr/07-captage.jpg",
+            "/assets/apps_images/thewatercompany/fr/08-niveaux.jpg"
+        ],
+        "displayImagesOrientation": "horizontal"
+    },
     "postrias": {
         "id": "postrias",
         "name": "Postrias",
