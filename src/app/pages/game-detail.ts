@@ -30,6 +30,7 @@ export class GameDetail {
 
   protected readonly loading = computed(() => this.content.games() === undefined);
   protected readonly game = computed(() => this.content.gamesById().get(this.id()));
+  protected readonly hasPrivacyPolicy = computed(() => !!this.content.privacyPolicy(this.id()));
   protected readonly story = computed(() => toStoryBlocks(this.game()?.storyDescription ?? []));
   protected readonly news = computed(() => (this.content.news() ?? []).filter((news) => news.gameId === this.id()));
   protected readonly otherGames = computed(() =>

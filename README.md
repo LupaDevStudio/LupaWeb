@@ -47,7 +47,31 @@ The content files are bundled with the application, so a change needs a new buil
 - `src/assets/content/app-content-<lang>.json` : the games, in display order (most recent first).
 - `src/assets/content/news-content-<lang>.json` : the news, in display order (most recent first).
 - `src/assets/content/legal-content-<lang>.json` : the legal information.
+- `src/assets/content/privacy-content-<lang>.json` : the privacy policies of the games (see below).
 - `src/assets/i18n/<lang>.json` : the texts of the interface.
+
+### Privacy policies
+
+Each game can have a privacy policy, displayed at `/applications/<game id>/privacy` (and `/fr/applications/<game id>/privacy` in French). The policies are defined by game id in `privacy-content-<lang>.json`; the `default` entry, if present, is used by every game that has no policy of its own. In all texts, `{game}` is replaced by the name of the game, and paragraphs and list items may contain simple HTML such as `<b>` or `<a href="...">`. A game without any policy has no privacy page and no link to it.
+
+```json
+{
+  "default": {
+    "lastUpdated": "20 décembre 2026",
+    "introduction": ["Cette politique décrit comment <b>{game}</b> traite vos données."],
+    "sections": [
+      {
+        "title": "Données collectées",
+        "paragraphs": ["..."],
+        "list": ["...", "..."]
+      }
+    ]
+  },
+  "geozzle": {
+    "sections": [{ "title": "...", "paragraphs": ["..."] }]
+  }
+}
+```
 
 In a game's `storyDescription`, empty strings are ignored and short lines without final punctuation are displayed as subheadings.
 

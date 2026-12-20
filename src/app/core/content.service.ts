@@ -2,6 +2,8 @@ import { Injectable, computed, inject } from '@angular/core';
 
 import { DataLoader } from './data.loader';
 import { I18nService } from './i18n.service';
+import { PrivacyPolicy } from './models';
+import { resolvePrivacyPolicy } from './privacy';
 
 /** Editorial content (games, news, legal notice) in the current language. */
 @Injectable({ providedIn: 'root' })
@@ -18,6 +20,12 @@ export class ContentService {
 
   /** Legal notice, or `undefined` while loading. */
   readonly legal = computed(() => this.current()?.legal);
+
+  /** Privacy policy of a game (its own one, or the default one), or `undefined` if none. */
+  privacyPolicy(gameId: string): PrivacyPolicy | undefined {
+    const game = this.gamesById().get(gameId);
+    return game ? resolvePrivacyPolicy(this.current()?.privacy ?? {}, game) : undefined;
+  }
 
   /** Games indexed by id. */
   readonly gamesById = computed(() => new Map((this.games() ?? []).map((game) => [game.id, game])));
