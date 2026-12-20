@@ -1,6 +1,6 @@
 import { Injectable, PendingTasks, inject, signal } from '@angular/core';
 
-import { Game, Lang, LegalContent, News } from './models';
+import { Game, Lang, LegalContent, News, PrivacyPolicy } from './models';
 
 export type Dictionary = Record<string, string | string[]>;
 
@@ -10,6 +10,8 @@ export interface SiteData {
   games: Game[];
   news: News[];
   legal: LegalContent;
+  /** Privacy policies by game id, with an optional `default` entry shared by all games. */
+  privacy: Record<string, PrivacyPolicy>;
 }
 
 /**
@@ -18,32 +20,35 @@ export interface SiteData {
  */
 const LOADERS: Record<Lang, () => Promise<SiteData>> = {
   fr: async () => {
-    const [dictionary, games, news, legal] = await Promise.all([
+    const [dictionary, games, news, legal, privacy] = await Promise.all([
       import('../../assets/i18n/fr.json'),
       import('../../assets/content/app-content-fr.json'),
       import('../../assets/content/news-content-fr.json'),
       import('../../assets/content/legal-content-fr.json'),
+      import('../../assets/content/privacy-content-fr.json'),
     ]);
-    return toSiteData(dictionary.default, games.default, news.default, legal.default);
+    return toSiteData(dictionary.default, games.default, news.default, legal.default, privacy.default);
   },
   en: async () => {
-    const [dictionary, games, news, legal] = await Promise.all([
+    const [dictionary, games, news, legal, privacy] = await Promise.all([
       import('../../assets/i18n/en.json'),
       import('../../assets/content/app-content-en.json'),
       import('../../assets/content/news-content-en.json'),
       import('../../assets/content/legal-content-en.json'),
+      import('../../assets/content/privacy-content-en.json'),
     ]);
-    return toSiteData(dictionary.default, games.default, news.default, legal.default);
+    return toSiteData(dictionary.default, games.default, news.default, legal.default, privacy.default);
   },
 };
 
-function toSiteData(dictionary: unknown, games: unknown, news: unknown, legal: unknown): SiteData {
+function toSiteData(dictionary: unknown, games: unknown, news: unknown, legal: unknown, privacy: unknown): SiteData {
   return {
     dictionary: dictionary as Dictionary,
     // The JSON objects keep the display order (most recent first).
     games: Object.values(games as Record<string, Game>),
     news: Object.values(news as Record<string, News>),
     legal: legal as LegalContent,
+    privacy: privacy as Record<string, PrivacyPolicy>,
   };
 }
 

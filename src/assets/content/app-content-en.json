@@ -79,6 +79,41 @@
         ],
         "displayImagesOrientation": "vertical"
     },
+    "thewatercompany": {
+        "id": "thewatercompany",
+        "name": "The Water Company",
+        "date": "Coming soon",
+        "introductionSentence": "Build the water network of a growing town!",
+        "vignetteSource": "/assets/apps_images/thewatercompany_vignette.jpg",
+        "bannerSource": "/assets/apps_images/thewatercompany/en/banner.jpg",
+        "storyDescription": [
+            "Coming soon"
+        ],
+        "GooglePlayLink": "",
+        "AppStoreLink": "",
+        "installation": "",
+        "languages": [
+            "Français",
+            "Anglais"
+        ],
+        "platforms": [
+            "Android",
+            "iOS"
+        ],
+        "pegi_image": "/assets/PEGI/age-3.jpg",
+        "trailerId": "",
+        "displayImages": [
+            "/assets/apps_images/thewatercompany/en/01-ville.jpg",
+            "/assets/apps_images/thewatercompany/en/02-reseau.jpg",
+            "/assets/apps_images/thewatercompany/en/03-pression.jpg",
+            "/assets/apps_images/thewatercompany/en/04-egouts.jpg",
+            "/assets/apps_images/thewatercompany/en/05-inspection.jpg",
+            "/assets/apps_images/thewatercompany/en/06-courbes.jpg",
+            "/assets/apps_images/thewatercompany/en/07-captage.jpg",
+            "/assets/apps_images/thewatercompany/en/08-niveaux.jpg"
+        ],
+        "displayImagesOrientation": "horizontal"
+    },
     "postrias": {
         "id": "postrias",
         "name": "Postrias",

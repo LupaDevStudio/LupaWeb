@@ -100,6 +100,12 @@
   "legal.licenses": "Program licenses",
   "legal.contact": "For any question, you can write to us at",
 
+  "privacy.title": "Privacy policy",
+  "privacy.description": "Privacy policy of {game}, a game by LupaDevStudio.",
+  "privacy.lastUpdated": "Last updated: {date}",
+  "privacy.contact": "For any question about this privacy policy, you can write to us at",
+  "privacy.back": "Back to {game}",
+
   "notFound.title": "Page not found",
   "notFound.text": "This page got lost along the way… Let's head back to familiar ground.",
   "notFound.home": "Back to home"

@@ -83,6 +83,12 @@
         <h3>{{ 'game.download' | t }}</h3>
         <p class="info__hint">{{ game.installation }}</p>
         <app-store-buttons [game]="game" class="info__stores" />
+        @if (hasPrivacyPolicy()) {
+          <a class="info__privacy" [routerLink]="['/applications', game.id, 'privacy'] | localize">
+            <app-icon name="shield" />
+            {{ 'privacy.title' | t }}
+          </a>
+        }
       </div>
     </aside>
   </div>

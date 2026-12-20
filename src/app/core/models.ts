@@ -51,3 +51,20 @@ export interface StoryBlock {
   kind: 'heading' | 'paragraph';
   text: string;
 }
+
+/** A section of a privacy policy. Paragraphs and list items may contain simple HTML (`<b>`, `<a>`). */
+export interface PrivacySection {
+  title: string;
+  paragraphs?: string[];
+  list?: string[];
+}
+
+/**
+ * Privacy policy of a game, as described in `assets/content/privacy-content-<lang>.json`.
+ * The `{game}` placeholder is replaced by the name of the game.
+ */
+export interface PrivacyPolicy {
+  lastUpdated?: string;
+  introduction?: string[];
+  sections: PrivacySection[];
+}
