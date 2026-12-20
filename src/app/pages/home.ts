@@ -6,6 +6,7 @@ import { I18nService } from '../core/i18n.service';
 import { GITHUB_URL } from '../core/links';
 import { SeoService } from '../core/seo.service';
 import { TranslatePipe } from '../core/translate.pipe';
+import { LocalizePipe } from '../core/localize.pipe';
 import { GameCard } from '../shared/game-card';
 import { Icon } from '../shared/icon';
 import { IconName } from '../shared/icons';
@@ -16,7 +17,7 @@ const PHILOSOPHY_ICONS: IconName[] = ['code', 'book', 'message'];
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, GameCard, NewsCard, Icon, TranslatePipe],
+  imports: [LocalizePipe, RouterLink, GameCard, NewsCard, Icon, TranslatePipe],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

@@ -3,15 +3,16 @@ import { RouterLink } from '@angular/router';
 
 import { Game } from '../core/models';
 import { TranslatePipe } from '../core/translate.pipe';
+import { LocalizePipe } from '../core/localize.pipe';
 import { Icon } from './icon';
 
 /** Card presenting a game, linking to its page. */
 @Component({
   selector: 'app-game-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Icon, TranslatePipe],
+  imports: [LocalizePipe, RouterLink, Icon, TranslatePipe],
   template: `
-    <a class="card" [routerLink]="['/applications', game().id]">
+    <a class="card" [routerLink]="['/applications', game().id] | localize">
       <div class="card__media">
         <img [src]="game().bannerSource" [alt]="game().name" loading="lazy" decoding="async" width="1024" height="512" />
       </div>
@@ -87,7 +88,7 @@ import { Icon } from './icon';
       align-items: center;
       gap: 0.4rem;
       margin-top: 0.5rem;
-      color: var(--pink);
+      color: var(--pink-text);
       font-weight: 600;
     }
     .card__more app-icon {

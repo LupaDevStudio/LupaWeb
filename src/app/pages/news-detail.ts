@@ -5,6 +5,7 @@ import { ContentService } from '../core/content.service';
 import { I18nService } from '../core/i18n.service';
 import { SeoService } from '../core/seo.service';
 import { TranslatePipe } from '../core/translate.pipe';
+import { LocalizePipe } from '../core/localize.pipe';
 import { Icon } from '../shared/icon';
 import { NewsCard } from '../shared/news-card';
 import { StoreButtons } from '../shared/store-buttons';
@@ -13,7 +14,7 @@ import { NotFound } from './not-found';
 @Component({
   selector: 'app-news-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Icon, NewsCard, StoreButtons, NotFound, TranslatePipe],
+  imports: [LocalizePipe, RouterLink, Icon, NewsCard, StoreButtons, NotFound, TranslatePipe],
   templateUrl: './news-detail.html',
   styleUrl: './news-detail.scss',
 })

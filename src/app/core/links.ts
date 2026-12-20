@@ -7,7 +7,7 @@ export interface SocialLink {
   icon: IconName;
 }
 
-export const CONTACT_EMAIL = 'lupa.dev.studio@gmail.com';
+export const CONTACT_EMAIL = 'contact@lupadevstudio.com';
 export const GITHUB_URL = 'https://github.com/LupaDevStudio';
 export const SPONSOR_URL = 'https://github.com/sponsors/LupaDevStudio';
 

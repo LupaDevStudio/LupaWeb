@@ -46,7 +46,7 @@
 
 .highlight {
   position: relative;
-  color: var(--pink);
+  color: var(--pink-text);
   white-space: nowrap;
 }
 
@@ -78,7 +78,7 @@
   position: absolute;
   width: 62%;
   overflow: hidden;
-  border: 6px solid #fff;
+  border: 6px solid var(--frame);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
   transition: transform 0.4s var(--ease);
@@ -176,7 +176,7 @@
 }
 
 .stat strong {
-  color: var(--blue-900);
+  color: var(--heading);
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 3vw, 2rem);
   font-weight: 700;
@@ -238,13 +238,13 @@
   place-items: center;
   border-radius: var(--radius-md);
   background: var(--pink-50);
-  color: var(--pink);
+  color: var(--pink-text);
   font-size: 1.5rem;
 }
 
 .value:nth-child(2) .value__icon {
   background: var(--blue-50);
-  color: var(--blue);
+  color: var(--blue-text);
 }
 
 .value h3 {

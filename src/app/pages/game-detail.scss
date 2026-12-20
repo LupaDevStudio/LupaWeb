@@ -19,7 +19,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.55), var(--bg));
+  background: linear-gradient(180deg, var(--hero-veil), var(--bg));
 }
 
 .hero__grid {
@@ -41,7 +41,7 @@
 }
 
 .breadcrumb a {
-  color: var(--blue);
+  color: var(--blue-text);
   text-decoration: none;
 }
 
@@ -66,7 +66,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border: 6px solid #fff;
+  border: 6px solid var(--frame);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
 }
@@ -105,7 +105,7 @@
 }
 
 .block-title app-icon {
-  color: var(--pink);
+  color: var(--pink-text);
 }
 
 .aside {
@@ -146,7 +146,7 @@ dt {
 }
 
 dt app-icon {
-  color: var(--blue);
+  color: var(--blue-text);
 }
 
 dd {

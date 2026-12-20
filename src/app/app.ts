@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component, afterNextRender, inject } from '@angular/core';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter, take } from 'rxjs';
 
 import { I18nService } from './core/i18n.service';
 import { TranslatePipe } from './core/translate.pipe';
@@ -13,7 +14,7 @@ import { Header } from './layout/header';
   template: `
     <a class="skip-link" href="#content">{{ 'nav.skip' | t }}</a>
     <app-header />
-    <main id="content" tabindex="-1" [class.loading]="!i18n.ready()">
+    <main id="content" tabindex="-1">
       <router-outlet />
     </main>
     <app-footer />
@@ -27,13 +28,31 @@ import { Header } from './layout/header';
     main {
       flex: 1;
       outline: none;
-      transition: opacity 0.2s var(--ease);
-    }
-    main.loading {
-      opacity: 0;
     }
   `,
 })
 export class App {
-  protected readonly i18n = inject(I18nService);
+  constructor() {
+    const i18n = inject(I18nService);
+    const router = inject(Router);
+    // Once the first page is displayed, move to the language of the visitor when it differs.
+    const applyPreferredLang = () => {
+      const preferred = i18n.preferredLang();
+      if (preferred && preferred !== i18n.lang()) {
+        i18n.switchTo(preferred);
+      }
+    };
+    afterNextRender(() => {
+      if (router.navigated) {
+        applyPreferredLang();
+      } else {
+        router.events
+          .pipe(
+            filter((event) => event instanceof NavigationEnd),
+            take(1),
+          )
+          .subscribe(applyPreferredLang);
+      }
+    });
+  }
 }

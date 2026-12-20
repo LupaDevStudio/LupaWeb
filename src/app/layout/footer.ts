@@ -4,17 +4,18 @@ import { RouterLink } from '@angular/router';
 import { ContentService } from '../core/content.service';
 import { CONTACT_EMAIL, SOCIAL_LINKS, SPONSOR_URL, STORE_LINKS } from '../core/links';
 import { TranslatePipe } from '../core/translate.pipe';
+import { LocalizePipe } from '../core/localize.pipe';
 import { Icon } from '../shared/icon';
 
 /** Site footer: studio presentation, navigation, games and social links. */
 @Component({
   selector: 'app-footer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Icon, TranslatePipe],
+  imports: [LocalizePipe, RouterLink, Icon, TranslatePipe],
   template: `
     <div class="container grid">
       <div class="about">
-        <a routerLink="/" class="brand">
+        <a [routerLink]="'/' | localize" class="brand">
           <img src="assets/lupa_logo_white.png" alt="" width="40" height="40" loading="lazy" />
           LupaDevStudio
         </a>
@@ -31,10 +32,10 @@ import { Icon } from '../shared/icon';
       <div>
         <h2>{{ 'footer.explore' | t }}</h2>
         <ul>
-          <li><a routerLink="/">{{ 'nav.home' | t }}</a></li>
-          <li><a routerLink="/applications">{{ 'nav.games' | t }}</a></li>
-          <li><a routerLink="/news">{{ 'nav.news' | t }}</a></li>
-          <li><a routerLink="/legal">{{ 'legal.title' | t }}</a></li>
+          <li><a [routerLink]="'/' | localize">{{ 'nav.home' | t }}</a></li>
+          <li><a [routerLink]="'/applications' | localize">{{ 'nav.games' | t }}</a></li>
+          <li><a [routerLink]="'/news' | localize">{{ 'nav.news' | t }}</a></li>
+          <li><a [routerLink]="'/legal' | localize">{{ 'legal.title' | t }}</a></li>
         </ul>
       </div>
 
@@ -42,7 +43,7 @@ import { Icon } from '../shared/icon';
         <h2>{{ 'nav.games' | t }}</h2>
         <ul>
           @for (game of content.games() ?? []; track game.id) {
-            <li><a [routerLink]="['/applications', game.id]">{{ game.name }}</a></li>
+            <li><a [routerLink]="['/applications', game.id] | localize">{{ game.name }}</a></li>
           }
         </ul>
       </div>
@@ -67,7 +68,7 @@ import { Icon } from '../shared/icon';
 
     <div class="container bottom">
       <p>© {{ year }} LupaDevStudio · {{ 'footer.madeWith' | t }}</p>
-      <a routerLink="/legal">{{ 'legal.title' | t }}</a>
+      <a [routerLink]="'/legal' | localize">{{ 'legal.title' | t }}</a>
     </div>
   `,
   styles: `
@@ -75,7 +76,7 @@ import { Icon } from '../shared/icon';
       display: block;
       margin-top: auto;
       padding-top: 4rem;
-      background: var(--blue-900);
+      background: var(--footer-bg);
       background-image: radial-gradient(circle at 85% 0%, rgb(229 19 100 / 0.25), transparent 40%);
       color: rgb(255 255 255 / 0.78);
     }

@@ -1,7 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
-import { ICONS, IconName } from './icons';
+import { IconShape, ICONS, IconName } from './icons';
 
 /** Inline SVG icon, sized with `font-size` (1em by default). */
 @Component({
@@ -17,8 +16,31 @@ import { ICONS, IconName } from './icons';
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
-      [innerHTML]="body()"
-    ></svg>
+    >
+      @for (shape of shapes(); track $index) {
+        @switch (shape.tag) {
+          @case ('path') {
+            <svg:path [attr.d]="shape.d" />
+          }
+          @case ('circle') {
+            <svg:circle [attr.cx]="shape.cx" [attr.cy]="shape.cy" [attr.r]="shape.r" />
+          }
+          @case ('rect') {
+            <svg:rect
+              [attr.x]="shape.x"
+              [attr.y]="shape.y"
+              [attr.width]="shape.width"
+              [attr.height]="shape.height"
+              [attr.rx]="shape.rx"
+              [attr.ry]="shape.ry"
+            />
+          }
+          @case ('line') {
+            <svg:line [attr.x1]="shape.x1" [attr.y1]="shape.y1" [attr.x2]="shape.x2" [attr.y2]="shape.y2" />
+          }
+        }
+      }
+    </svg>
   `,
   styles: `
     :host {
@@ -34,11 +56,8 @@ import { ICONS, IconName } from './icons';
   `,
 })
 export class Icon {
-  private readonly sanitizer = inject(DomSanitizer);
-
   readonly name = input.required<IconName>();
 
   protected readonly definition = computed(() => ICONS[this.name()]);
-  // The icon bodies are static constants bundled with the app, never user input.
-  protected readonly body = computed(() => this.sanitizer.bypassSecurityTrustHtml(this.definition().body));
+  protected readonly shapes = computed<readonly IconShape[]>(() => this.definition().shapes as readonly IconShape[]);
 }

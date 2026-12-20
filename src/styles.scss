@@ -24,6 +24,18 @@
   --ink-soft: #55657a;
   --line: #e2e8f0;
 
+  /* Semantic colours, redefined by the dark theme */
+  --heading: var(--blue-900);
+  --pink-text: var(--pink);
+  --blue-text: var(--blue);
+  --header-bg: rgb(255 255 255 / 0.82);
+  --footer-bg: var(--blue-900);
+  --contrast-bg: #1b2a3d;
+  --frame: #ffffff;
+  --hero-veil: rgb(255 255 255 / 0.55);
+  --shadow-color: 32 81 140;
+  color-scheme: light;
+
   /* Typography */
   --font-display: 'Fredoka', 'Nunito Sans', system-ui, sans-serif;
   --font-body: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -31,14 +43,52 @@
   /* Shapes & effects */
   --radius-md: 12px;
   --radius-lg: 20px;
-  --shadow-sm: 0 1px 2px rgb(32 81 140 / 0.06), 0 4px 14px rgb(32 81 140 / 0.07);
-  --shadow-md: 0 2px 6px rgb(32 81 140 / 0.06), 0 12px 32px rgb(32 81 140 / 0.1);
-  --shadow-lg: 0 4px 10px rgb(32 81 140 / 0.08), 0 24px 48px rgb(32 81 140 / 0.16);
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.06), 0 4px 14px rgb(var(--shadow-color) / 0.07);
+  --shadow-md: 0 2px 6px rgb(var(--shadow-color) / 0.06), 0 12px 32px rgb(var(--shadow-color) / 0.1);
+  --shadow-lg: 0 4px 10px rgb(var(--shadow-color) / 0.08), 0 24px 48px rgb(var(--shadow-color) / 0.16);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Layout */
   --header-height: 4.5rem;
   --container: 72rem;
+}
+
+/* Dark theme: a navy derived from the brand blue, with the lighter tints of
+   the original palette (#ed5a93, #7ea7cb) for readable accents. */
+@mixin dark-theme {
+  --pink-100: #6b1d42;
+  --pink-50: #3b1528;
+  --blue-700: #a3c0da;
+  --blue-200: #33567a;
+  --blue-100: #20374f;
+  --blue-50: #18293d;
+
+  --bg: #0e1824;
+  --surface: #162536;
+  --ink: #e4ecf5;
+  --ink-soft: #9cb0c6;
+  --line: #253a52;
+
+  --heading: #eef4fa;
+  --pink-text: #ed5a93;
+  --blue-text: #7ea7cb;
+  --header-bg: rgb(14 24 36 / 0.8);
+  --footer-bg: #0a131e;
+  --contrast-bg: #070e17;
+  --frame: #22364d;
+  --hero-veil: rgb(14 24 36 / 0.6);
+  --shadow-color: 0 0 0;
+  color-scheme: dark;
+}
+
+:root[data-theme='dark'] {
+  @include dark-theme;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark-theme;
+  }
 }
 
 /* ==========================================================================
@@ -69,7 +119,7 @@ body {
 h1,
 h2,
 h3 {
-  color: var(--blue-900);
+  color: var(--heading);
   font-family: var(--font-display);
   font-weight: 600;
   line-height: 1.15;
@@ -91,7 +141,7 @@ img {
 }
 
 a {
-  color: var(--pink);
+  color: var(--pink-text);
 }
 
 b,
@@ -200,7 +250,7 @@ strong {
   align-items: center;
   gap: 0.5rem;
   margin: 0;
-  color: var(--pink);
+  color: var(--pink-text);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -239,7 +289,7 @@ strong {
 }
 
 .prose li::marker {
-  color: var(--pink);
+  color: var(--pink-text);
 }
 
 .link-more {
@@ -300,7 +350,7 @@ strong {
 .btn--ghost {
   border-color: var(--blue-200);
   background: var(--surface);
-  color: var(--blue-900);
+  color: var(--heading);
 }
 
 .btn--ghost:hover {
@@ -309,7 +359,7 @@ strong {
 
 .btn--light {
   background: #fff;
-  color: var(--blue-900);
+  color: #20518c;
 }
 
 .btn--light:hover {
@@ -340,7 +390,7 @@ strong {
 
 .chip--solid {
   background: var(--surface);
-  color: var(--blue-900);
+  color: var(--heading);
   box-shadow: var(--shadow-sm);
 }
 
@@ -417,7 +467,7 @@ a.chip:hover {
 /* Loading placeholders */
 .skeleton {
   border-radius: var(--radius-lg);
-  background: linear-gradient(90deg, var(--blue-50) 25%, #f3f7fb 50%, var(--blue-50) 75%) 0 0 / 200% 100%;
+  background: linear-gradient(90deg, var(--blue-50) 25%, var(--surface) 50%, var(--blue-50) 75%) 0 0 / 200% 100%;
   animation: shimmer 1.4s linear infinite;
 }
 

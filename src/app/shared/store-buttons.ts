@@ -39,7 +39,7 @@ interface StoreButton {
       gap: 0.75rem;
       padding: 0.6rem 1.15rem 0.6rem 0.95rem;
       border-radius: var(--radius-md);
-      background: var(--ink);
+      background: var(--contrast-bg);
       color: #fff;
       text-decoration: none;
       transition:

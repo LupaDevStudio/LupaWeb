@@ -5,6 +5,8 @@
   "nav.news": "Actualités",
   "nav.language": "Langue",
   "nav.menu": "Menu",
+  "nav.lightTheme": "Activer le thème clair",
+  "nav.darkTheme": "Activer le thème sombre",
   "nav.skip": "Aller au contenu",
 
   "common.discover": "Découvrir",

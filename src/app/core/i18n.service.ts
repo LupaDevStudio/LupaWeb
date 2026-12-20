@@ -1,70 +1,97 @@
-import { DOCUMENT } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { Injectable, computed, effect, inject, signal } from '@angular/core';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { catchError, of, switchMap } from 'rxjs';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { Injectable, PLATFORM_ID, computed, effect, inject, signal } from '@angular/core';
+import { NavigationStart, Router } from '@angular/router';
 
+import { DataLoader } from './data.loader';
 import { Lang } from './models';
 
-type Dictionary = Record<string, string | string[]>;
-
 const STORAGE_KEY = 'lupa-lang';
-const SUPPORTED: readonly Lang[] = ['fr', 'en'];
+export const DEFAULT_LANG: Lang = 'en';
+export const SUPPORTED_LANGS: readonly Lang[] = ['en', 'fr'];
 
-/** Detect the initial language from the saved choice, then from the browser. */
-function detectLanguage(): Lang {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && (SUPPORTED as readonly string[]).includes(saved)) {
-      return saved as Lang;
-    }
-  } catch {
-    // Storage can be unavailable (private mode, disabled cookies).
-  }
-  return navigator.language?.toLowerCase().startsWith('fr') ? 'fr' : 'en';
+/** Language of a URL: French URLs start with `/fr`, the others are in English. */
+export function langFromUrl(url: string): Lang {
+  return /^\/fr(\/|\?|#|$)/.test(url) ? 'fr' : DEFAULT_LANG;
 }
 
-/** Lightweight signal-based translation service. */
+/** Remove the language prefix of a URL: `/fr/news?tag=x` becomes `/news?tag=x`. */
+export function stripLang(url: string): string {
+  const stripped = url.replace(/^\/fr(?=\/|\?|#|$)/, '');
+  return stripped.startsWith('/') ? stripped : `/${stripped}`;
+}
+
+/** Add the prefix of a language to a URL without prefix. */
+export function withLang(url: string, lang: Lang): string {
+  if (lang === DEFAULT_LANG) return url;
+  return url === '/' ? '/fr' : `/fr${url}`;
+}
+
+/** Signal-based translation service. The language always follows the URL. */
 @Injectable({ providedIn: 'root' })
 export class I18nService {
-  private readonly http = inject(HttpClient);
+  private readonly loader = inject(DataLoader);
+  private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
-  readonly supported = SUPPORTED;
-  readonly lang = signal<Lang>(detectLanguage());
+  readonly supported = SUPPORTED_LANGS;
+  readonly lang = signal<Lang>(DEFAULT_LANG);
 
-  private readonly dictionary = toSignal(
-    toObservable(this.lang).pipe(
-      switchMap((lang) =>
-        this.http.get<Dictionary>(`assets/i18n/${lang}.json`).pipe(catchError(() => of<Dictionary>({}))),
-      ),
-    ),
-    { initialValue: {} as Dictionary },
-  );
-
-  /** True once the dictionary of the current language has been loaded. */
-  readonly ready = computed(() => Object.keys(this.dictionary()).length > 0);
+  private readonly dictionary = computed(() => this.loader.data()[this.lang()]?.dictionary ?? {});
 
   constructor() {
-    effect(() => {
-      const lang = this.lang();
-      this.document.documentElement.lang = lang;
-      try {
-        localStorage.setItem(STORAGE_KEY, lang);
-      } catch {
-        // Ignore storage errors.
+    this.router.events.subscribe((event) => {
+      if (event instanceof NavigationStart) {
+        this.use(langFromUrl(event.url));
       }
+    });
+    effect(() => {
+      this.document.documentElement.lang = this.lang();
     });
   }
 
-  setLang(lang: Lang): void {
-    this.lang.set(lang);
+  /** Select the language of a URL, waiting for its data. Used before the first render. */
+  init(url: string): Promise<void> {
+    return this.use(langFromUrl(url));
+  }
+
+  /**
+   * Language explicitly chosen by the visitor, or French for a French-speaking
+   * browser that has not chosen yet. Browser only.
+   *
+   * Without explicit choice, French pages are never redirected to English,
+   * so that crawlers can index both languages.
+   */
+  preferredLang(): Lang | null {
+    if (!this.isBrowser) return null;
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && (SUPPORTED_LANGS as readonly string[]).includes(saved)) return saved as Lang;
+    } catch {
+      // Storage can be unavailable (private mode, disabled cookies).
+    }
+    return navigator.language?.toLowerCase().startsWith('fr') ? 'fr' : null;
+  }
+
+  /** Switch to another language, keeping the current page. */
+  switchTo(lang: Lang): void {
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      // Ignore storage errors.
+    }
+    this.router.navigateByUrl(withLang(stripLang(this.router.url), lang));
+  }
+
+  /** Prefix an internal path with the current language. */
+  path(path: string): string {
+    return withLang(path, this.lang());
   }
 
   /** Translate a key, replacing `{name}` placeholders with the given parameters. */
   t(key: string, params?: Record<string, string | number>): string {
     const value = this.dictionary()[key];
-    let text = typeof value === 'string' ? value : this.ready() ? key : '';
+    let text = typeof value === 'string' ? value : key;
     if (params) {
       for (const [name, replacement] of Object.entries(params)) {
         text = text.replaceAll(`{${name}}`, String(replacement));
@@ -77,5 +104,10 @@ export class I18nService {
   list(key: string): string[] {
     const value = this.dictionary()[key];
     return Array.isArray(value) ? value : [];
+  }
+
+  private use(lang: Lang): Promise<void> {
+    this.lang.set(lang);
+    return this.loader.ensure(lang);
   }
 }

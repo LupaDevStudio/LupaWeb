@@ -2,7 +2,8 @@ import { Routes } from '@angular/router';
 
 import { Home } from './pages/home';
 
-export const routes: Routes = [
+/** Pages of the site, served without prefix in English and under `/fr` in French. */
+const pages: Routes = [
   { path: '', component: Home },
   { path: 'applications', loadComponent: () => import('./pages/games').then((m) => m.Games) },
   { path: 'applications/:id', loadComponent: () => import('./pages/game-detail').then((m) => m.GameDetail) },
@@ -12,4 +13,9 @@ export const routes: Routes = [
   { path: 'news/:id', loadComponent: () => import('./pages/news-detail').then((m) => m.NewsDetail) },
   { path: 'legal', loadComponent: () => import('./pages/legal').then((m) => m.Legal) },
   { path: '**', loadComponent: () => import('./pages/not-found').then((m) => m.NotFound) },
+];
+
+export const routes: Routes = [
+  { path: 'fr', children: pages },
+  { path: '', children: pages },
 ];

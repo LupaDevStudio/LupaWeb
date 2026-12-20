@@ -30,17 +30,45 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
-              { "glob": "favicon.ico", "input": "src/assets", "output": "." },
-              { "glob": "app-ads.txt", "input": "src", "output": "." },
-              { "glob": "**/*", "input": "src/assets", "output": "assets" }
+              {
+                "glob": "favicon.ico",
+                "input": "src/assets",
+                "output": "."
+              },
+              {
+                "glob": "app-ads.txt",
+                "input": "src",
+                "output": "."
+              },
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "assets",
+                "ignore": [
+                  "content/**",
+                  "i18n/**"
+                ]
+              }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": [
+              "src/styles.scss"
+            ],
+            "server": "src/main.server.ts",
+            "outputMode": "static"
           },
           "configurations": {
             "production": {
               "budgets": [
-                { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
-                { "type": "anyComponentStyle", "maximumWarning": "8kB", "maximumError": "16kB" }
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "8kB",
+                  "maximumError": "16kB"
+                }
               ],
               "outputHashing": "all"
             },
@@ -55,8 +83,12 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
-            "production": { "buildTarget": "webapp:build:production" },
-            "development": { "buildTarget": "webapp:build:development" }
+            "production": {
+              "buildTarget": "webapp:build:production"
+            },
+            "development": {
+              "buildTarget": "webapp:build:development"
+            }
           },
           "defaultConfiguration": "development"
         },

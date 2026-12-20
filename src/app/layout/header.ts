@@ -4,21 +4,23 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/ro
 import { filter } from 'rxjs';
 
 import { I18nService } from '../core/i18n.service';
+import { ThemeService } from '../core/theme.service';
 import { TranslatePipe } from '../core/translate.pipe';
+import { LocalizePipe } from '../core/localize.pipe';
 import { Icon } from '../shared/icon';
 
 /** Sticky site header with navigation and language switch. */
 @Component({
   selector: 'app-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, RouterLinkActive, Icon, TranslatePipe],
+  imports: [LocalizePipe, RouterLink, RouterLinkActive, Icon, TranslatePipe],
   host: {
     '(window:scroll)': 'onScroll()',
     '[class.scrolled]': 'scrolled()',
   },
   template: `
     <div class="container bar">
-      <a routerLink="/" class="brand" (click)="menuOpen.set(false)">
+      <a [routerLink]="'/' | localize" class="brand" (click)="menuOpen.set(false)">
         <img src="assets/lupa_logo.png" alt="" width="44" height="44" />
         <span>Lupa<span class="brand__accent">Dev</span>Studio</span>
       </a>
@@ -26,7 +28,7 @@ import { Icon } from '../shared/icon';
       <nav class="nav" [class.nav--open]="menuOpen()" [attr.aria-label]="'nav.main' | t" id="main-nav">
         @for (item of navItems; track item.path) {
           <a
-            [routerLink]="item.path"
+            [routerLink]="item.path | localize"
             routerLinkActive="active"
             [routerLinkActiveOptions]="{ exact: item.path === '/' }"
             ariaCurrentWhenActive="page"
@@ -42,7 +44,7 @@ import { Icon } from '../shared/icon';
               type="button"
               [class.active]="i18n.lang() === lang"
               [attr.aria-pressed]="i18n.lang() === lang"
-              (click)="i18n.setLang(lang)"
+              (click)="i18n.switchTo(lang)"
             >
               {{ lang.toUpperCase() }}
             </button>
@@ -50,7 +52,16 @@ import { Icon } from '../shared/icon';
         </div>
         <button
           type="button"
-          class="burger"
+          class="round"
+          (click)="theme.toggle()"
+          [attr.aria-label]="(theme.theme() === 'dark' ? 'nav.lightTheme' : 'nav.darkTheme') | t"
+          [title]="(theme.theme() === 'dark' ? 'nav.lightTheme' : 'nav.darkTheme') | t"
+        >
+          <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" />
+        </button>
+        <button
+          type="button"
+          class="round burger"
           aria-controls="main-nav"
           [attr.aria-expanded]="menuOpen()"
           [attr.aria-label]="'nav.menu' | t"
@@ -67,7 +78,7 @@ import { Icon } from '../shared/icon';
       top: 0;
       z-index: 50;
       display: block;
-      background: rgb(255 255 255 / 0.82);
+      background: var(--header-bg);
       backdrop-filter: saturate(1.6) blur(14px);
       border-bottom: 1px solid transparent;
       transition:
@@ -88,7 +99,7 @@ import { Icon } from '../shared/icon';
       display: inline-flex;
       align-items: center;
       gap: 0.7rem;
-      color: var(--blue-900);
+      color: var(--heading);
       font-family: var(--font-display);
       font-size: 1.35rem;
       font-weight: 700;
@@ -103,7 +114,7 @@ import { Icon } from '../shared/icon';
       transform: rotate(-20deg);
     }
     .brand__accent {
-      color: var(--pink);
+      color: var(--pink-text);
     }
     .nav {
       display: flex;
@@ -123,11 +134,11 @@ import { Icon } from '../shared/icon';
     }
     .nav a:hover {
       background: var(--blue-50);
-      color: var(--blue-900);
+      color: var(--heading);
     }
     .nav a.active {
       background: var(--pink-50);
-      color: var(--pink);
+      color: var(--pink-text);
     }
     .actions {
       display: flex;
@@ -156,17 +167,24 @@ import { Icon } from '../shared/icon';
       background: var(--blue);
       color: #fff;
     }
-    .burger {
-      display: none;
+    .round {
+      display: grid;
       width: 2.6rem;
       height: 2.6rem;
       place-items: center;
       border: 0;
       border-radius: 50%;
       background: var(--blue-50);
-      color: var(--blue-900);
+      color: var(--heading);
       font-size: 1.35rem;
       cursor: pointer;
+      transition: background-color 0.2s var(--ease);
+    }
+    .round:hover {
+      background: var(--blue-100);
+    }
+    .burger {
+      display: none;
     }
     @media (max-width: 760px) {
       .burger {
@@ -207,6 +225,7 @@ import { Icon } from '../shared/icon';
 })
 export class Header {
   protected readonly i18n = inject(I18nService);
+  protected readonly theme = inject(ThemeService);
   protected readonly menuOpen = signal(false);
   protected readonly scrolled = signal(false);
 

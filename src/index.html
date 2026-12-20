@@ -13,10 +13,18 @@
     </script>
 
     <meta charset="utf-8" />
+    <script>
+      // Apply the saved theme before the first paint to avoid a flash.
+      try {
+        var theme = localStorage.getItem('lupa-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    </script>
     <title>LupaDevStudio</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#4681b4" />
+    <meta name="theme-color" content="#4681b4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1824" media="(prefers-color-scheme: dark)" />
     <meta
       name="description"
       content="LupaDevStudio is an independent French studio developing open-source mobile games for Android and iOS."

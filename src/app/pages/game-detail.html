@@ -3,7 +3,7 @@
     <div class="container hero__grid">
       <div class="hero__text">
         <nav class="breadcrumb" [attr.aria-label]="'common.breadcrumb' | t">
-          <a routerLink="/applications">{{ 'nav.games' | t }}</a>
+          <a [routerLink]="'/applications' | localize">{{ 'nav.games' | t }}</a>
           <app-icon name="chevron-right" />
           <span aria-current="page">{{ game.name }}</span>
         </nav>
@@ -111,7 +111,7 @@
         <p class="eyebrow">{{ 'game.moreEyebrow' | t }}</p>
         <h2>{{ 'game.more' | t }}</h2>
       </div>
-      <a routerLink="/applications" class="link-more">
+      <a [routerLink]="'/applications' | localize" class="link-more">
         {{ 'home.games.all' | t: { n: (otherGames().length + 1) } }}
         <app-icon name="arrow-right" />
       </a>

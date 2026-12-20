@@ -34,7 +34,7 @@ import { Icon } from './icon';
       aspect-ratio: 16 / 9;
       overflow: hidden;
       border-radius: var(--radius-lg);
-      background: var(--ink);
+      background: var(--contrast-bg);
       box-shadow: var(--shadow-md);
     }
     iframe,

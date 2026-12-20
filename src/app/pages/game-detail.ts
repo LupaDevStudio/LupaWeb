@@ -6,6 +6,7 @@ import { I18nService } from '../core/i18n.service';
 import { SeoService } from '../core/seo.service';
 import { toStoryBlocks } from '../core/story';
 import { TranslatePipe } from '../core/translate.pipe';
+import { LocalizePipe } from '../core/localize.pipe';
 import { GameCard } from '../shared/game-card';
 import { Icon } from '../shared/icon';
 import { NewsCard } from '../shared/news-card';
@@ -17,7 +18,7 @@ import { NotFound } from './not-found';
 @Component({
   selector: 'app-game-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Icon, GameCard, NewsCard, StoreButtons, YoutubeEmbed, ScreenshotGallery, NotFound, TranslatePipe],
+  imports: [LocalizePipe, RouterLink, Icon, GameCard, NewsCard, StoreButtons, YoutubeEmbed, ScreenshotGallery, NotFound, TranslatePipe],
   templateUrl: './game-detail.html',
   styleUrl: './game-detail.scss',
 })

@@ -8,7 +8,7 @@
 }
 
 .breadcrumb a {
-  color: var(--blue);
+  color: var(--blue-text);
   text-decoration: none;
 }
 
@@ -54,7 +54,7 @@
 }
 
 .block-title app-icon {
-  color: var(--pink);
+  color: var(--pink-text);
 }
 
 .panel .prose {
@@ -79,13 +79,13 @@
   padding: 0.25rem;
   border-radius: 50%;
   background: var(--pink-50);
-  color: var(--pink);
+  color: var(--pink-text);
   font-size: 1.3rem;
 }
 
 .checklist--blue app-icon {
   background: var(--blue-50);
-  color: var(--blue);
+  color: var(--blue-text);
 }
 
 .game {
@@ -158,7 +158,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  color: var(--pink);
+  color: var(--pink-text);
   font-weight: 700;
 }
 

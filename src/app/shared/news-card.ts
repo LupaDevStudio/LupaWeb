@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { LocalizePipe } from '../core/localize.pipe';
 import { News } from '../core/models';
 import { Icon } from './icon';
 
@@ -8,10 +9,10 @@ import { Icon } from './icon';
 @Component({
   selector: 'app-news-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Icon],
+  imports: [LocalizePipe, RouterLink, Icon],
   template: `
     <article class="card" [class.card--horizontal]="horizontal()">
-      <a class="card__media" [routerLink]="['/news', news().id]" tabindex="-1" aria-hidden="true">
+      <a class="card__media" [routerLink]="['/news', news().id] | localize" tabindex="-1" aria-hidden="true">
         <img [src]="news().vignetteSource" alt="" loading="lazy" decoding="async" width="1024" height="768" />
       </a>
       <div class="card__body">
@@ -20,7 +21,7 @@ import { Icon } from './icon';
           {{ news().date }}
         </p>
         <h3 class="card__title">
-          <a [routerLink]="['/news', news().id]">{{ news().name }}</a>
+          <a [routerLink]="['/news', news().id] | localize">{{ news().name }}</a>
         </h3>
         <p class="card__text">{{ news().shortDescription }}</p>
         @if (showTags()) {
@@ -81,7 +82,7 @@ import { Icon } from './icon';
       align-items: center;
       gap: 0.4rem;
       margin: 0;
-      color: var(--blue);
+      color: var(--blue-text);
       font-size: 0.85rem;
       font-weight: 600;
     }
