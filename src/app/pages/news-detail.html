@@ -1,0 +1,111 @@
+@if (news(); as news) {
+  <article>
+    <header class="page-hero">
+      <div class="container container--narrow">
+        <nav class="breadcrumb" [attr.aria-label]="'common.breadcrumb' | t">
+          <a routerLink="/news">{{ 'nav.news' | t }}</a>
+          <app-icon name="chevron-right" />
+          <span aria-current="page">{{ news.name }}</span>
+        </nav>
+        <h1>{{ news.name }}</h1>
+        <div class="meta">
+          <span class="chip chip--solid"><app-icon name="calendar" />{{ news.date }}</span>
+          @for (tag of news.tags; track tag) {
+            <a class="chip" routerLink="/news" [queryParams]="{ tag }">#{{ tag }}</a>
+          }
+        </div>
+        <p class="lead">{{ news.shortDescription }}</p>
+      </div>
+    </header>
+
+    <div class="container container--narrow body">
+      <img class="cover" [src]="news.vignetteSource" alt="" width="1024" height="768" />
+
+      @if (news.release) {
+        <section class="panel">
+          <h2 class="block-title"><app-icon name="rocket" />{{ 'news.release' | t }}</h2>
+          <p class="prose">{{ news.release }}</p>
+        </section>
+      }
+
+      @if (news.improvements?.length) {
+        <section class="panel">
+          <h2 class="block-title"><app-icon name="sparkles" />{{ 'news.improvements' | t }}</h2>
+          <ul class="checklist">
+            @for (item of news.improvements; track $index) {
+              <li><app-icon name="check" />{{ item }}</li>
+            }
+          </ul>
+        </section>
+      }
+
+      @if (news.bugsFixed?.length) {
+        <section class="panel">
+          <h2 class="block-title"><app-icon name="bug" />{{ 'news.bugsFixed' | t }}</h2>
+          <ul class="checklist checklist--blue">
+            @for (item of news.bugsFixed; track $index) {
+              <li><app-icon name="check" />{{ item }}</li>
+            }
+          </ul>
+        </section>
+      }
+
+      @if (game(); as game) {
+        <section class="game">
+          <img [src]="game.vignetteSource" [alt]="game.name" width="1024" height="768" loading="lazy" />
+          <div class="game__text">
+            <p class="eyebrow">{{ 'news.aboutGame' | t }}</p>
+            <h2>{{ game.name }}</h2>
+            <p>{{ game.introductionSentence }}</p>
+            <div class="game__actions">
+              <a class="btn btn--primary" [routerLink]="['/applications', game.id]">
+                {{ 'common.discover' | t }}
+                <app-icon name="arrow-right" />
+              </a>
+            </div>
+            <app-store-buttons [game]="game" class="game__stores" />
+          </div>
+        </section>
+      }
+
+      <nav class="pager" [attr.aria-label]="'news.pager' | t">
+        @if (older(); as older) {
+          <a [routerLink]="['/news', older.id]" class="pager__link">
+            <small><app-icon name="arrow-left" />{{ 'news.older' | t }}</small>
+            <span>{{ older.name }}</span>
+          </a>
+        } @else {
+          <span></span>
+        }
+        @if (newer(); as newer) {
+          <a [routerLink]="['/news', newer.id]" class="pager__link pager__link--next">
+            <small>{{ 'news.newer' | t }}<app-icon name="arrow-right" /></small>
+            <span>{{ newer.name }}</span>
+          </a>
+        }
+      </nav>
+    </div>
+  </article>
+
+  @if (related().length) {
+    <section class="section section--tinted">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">{{ game()?.name }}</p>
+            <h2>{{ 'news.related' | t }}</h2>
+          </div>
+        </header>
+        <div class="grid grid--3">
+          @for (item of related(); track item.id) {
+            <app-news-card [news]="item" class="reveal" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+} @else if (loading()) {
+  <div class="container section"><div class="skeleton skeleton--hero"></div></div>
+} @else {
+  <app-not-found />
+}

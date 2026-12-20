@@ -1,0 +1,137 @@
+<!-- Hero -->
+<section class="hero">
+  <div class="hero__blob hero__blob--pink" aria-hidden="true"></div>
+  <div class="hero__blob hero__blob--blue" aria-hidden="true"></div>
+
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <p class="eyebrow">{{ 'home.hero.eyebrow' | t }}</p>
+      <h1>
+        {{ 'home.hero.titleStart' | t }}
+        <span class="highlight">{{ 'home.hero.titleHighlight' | t }}</span>
+        {{ 'home.hero.titleEnd' | t }}
+      </h1>
+      <p class="lead">{{ 'home.hero.lead' | t }}</p>
+      <div class="hero__actions">
+        <a routerLink="/applications" class="btn btn--primary">
+          <app-icon name="gamepad" />
+          {{ 'home.hero.ctaGames' | t }}
+        </a>
+        <a routerLink="/news" class="btn btn--ghost">
+          {{ 'home.hero.ctaNews' | t }}
+          <app-icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true">
+      @for (game of heroGames(); track game.id; let i = $index) {
+        <a class="hero__card hero__card--{{ i }}" [routerLink]="['/applications', game.id]" tabindex="-1">
+          <img [src]="game.vignetteSource" alt="" width="1024" height="768" />
+        </a>
+      }
+      <img class="hero__logo" src="assets/lupa_logo.png" alt="" width="512" height="512" />
+    </div>
+  </div>
+</section>
+
+<!-- Key figures -->
+<section class="container stats" [attr.aria-label]="'home.stats.label' | t">
+  @for (stat of stats(); track stat.label) {
+    <div class="stat">
+      <strong>{{ stat.value }}</strong>
+      <span>{{ stat.label | t }}</span>
+    </div>
+  }
+</section>
+
+<!-- Games -->
+<section class="section container">
+  <header class="section-head">
+    <div>
+      <p class="eyebrow">{{ 'home.games.eyebrow' | t }}</p>
+      <h2>{{ 'home.games.title' | t }}</h2>
+    </div>
+    <a routerLink="/applications" class="link-more">
+      {{ 'home.games.all' | t: { n: games().length } }}
+      <app-icon name="arrow-right" />
+    </a>
+  </header>
+  <div class="grid grid--3">
+    @for (game of featuredGames(); track game.id) {
+      <app-game-card [game]="game" class="reveal" />
+    } @empty {
+      @for (i of [1, 2, 3]; track i) {
+        <div class="skeleton skeleton--card"></div>
+      }
+    }
+  </div>
+</section>
+
+<!-- News -->
+<section class="section section--tinted">
+  <div class="container">
+    <header class="section-head">
+      <div>
+        <p class="eyebrow">{{ 'home.news.eyebrow' | t }}</p>
+        <h2>{{ 'home.news.title' | t }}</h2>
+      </div>
+      <a routerLink="/news" class="link-more">
+        {{ 'home.news.all' | t }}
+        <app-icon name="arrow-right" />
+      </a>
+    </header>
+    <div class="grid grid--3">
+      @for (news of latestNews(); track news.id) {
+        <app-news-card [news]="news" class="reveal" />
+      } @empty {
+        @for (i of [1, 2, 3]; track i) {
+          <div class="skeleton skeleton--card"></div>
+        }
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Studio -->
+<section class="section container about">
+  <div class="about__visual reveal">
+    <img src="assets/banner.png" [alt]="'home.about.illustration' | t" loading="lazy" width="4096" height="2304" />
+  </div>
+  <div class="about__text">
+    <p class="eyebrow">{{ 'home.about.eyebrow' | t }}</p>
+    <h2>{{ 'home.about.title' | t }}</h2>
+    <p class="lead" [innerHTML]="'home.about.text' | t"></p>
+  </div>
+</section>
+
+<!-- Philosophy -->
+<section class="section container">
+  <header class="section-head section-head--center">
+    <div>
+      <p class="eyebrow">{{ 'home.philosophy.eyebrow' | t }}</p>
+      <h2>{{ 'home.philosophy.title' | t }}</h2>
+    </div>
+  </header>
+  <div class="grid grid--3">
+    @for (item of philosophy(); track item.title) {
+      <article class="value reveal">
+        <span class="value__icon"><app-icon [name]="item.icon" /></span>
+        <h3>{{ item.title }}</h3>
+        <p [innerHTML]="item.text"></p>
+      </article>
+    }
+  </div>
+
+  <div class="cta reveal">
+    <app-icon name="github" class="cta__icon" />
+    <div>
+      <h3>{{ 'home.cta.title' | t }}</h3>
+      <p>{{ 'home.cta.text' | t }}</p>
+    </div>
+    <a [href]="githubUrl" target="_blank" rel="noopener" class="btn btn--light">
+      {{ 'home.cta.button' | t }}
+      <app-icon name="external" />
+    </a>
+  </div>
+</section>

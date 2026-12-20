@@ -10,7 +10,7 @@
             "Geozzle",
             "Android",
             "iOS",
-            "Update"
+            "Mise à jour"
         ],
         "release": null,
         "improvements": [
@@ -50,7 +50,7 @@
             "Geozzle",
             "Android",
             "iOS",
-            "MAJ"
+            "Mise à jour"
         ],
         "release": null,
         "improvements": [
@@ -70,7 +70,7 @@
             "Geozzle",
             "Android",
             "iOS",
-            "MAJ"
+            "Mise à jour"
         ],
         "release": null,
         "improvements": [
@@ -109,7 +109,7 @@
         "tags": [
             "Postrias",
             "Android",
-            "MAJ"
+            "Mise à jour"
         ],
         "release": null,
         "improvements": [
@@ -145,9 +145,9 @@
         "vignetteSource": "/assets/apps_images/tramway_collector_121.jpg",
         "shortDescription": "Tramway Collector affiche maintenant le logo animé de Lupa au démarrage.",
         "tags": [
-            "TC",
+            "Tramway Collector",
             "Android",
-            "MAJ"
+            "Mise à jour"
         ],
         "release": null,
         "improvements": [
@@ -163,9 +163,9 @@
         "vignetteSource": "/assets/apps_images/tramway_collector_120.jpg",
         "shortDescription": "Une nouvelle version de Tramway Collector avec quelques correctifs.",
         "tags": [
-            "TC",
+            "Tramway Collector",
             "Android",
-            "MAJ"
+            "Mise à jour"
         ],
         "release": null,
         "improvements": [
@@ -187,9 +187,9 @@
         "vignetteSource": "/assets/apps_images/tramway_collector_110.jpg",
         "shortDescription": "Une deuxième version de Tramway Collector apparaît sur le Play Store avec des améliorations mineures.",
         "tags": [
-            "TC",
+            "Tramway Collector",
             "Android",
-            "MAJ"
+            "Mise à jour"
         ],
         "release": null,
         "improvements": [
@@ -226,7 +226,7 @@
         "vignetteSource": "/assets/apps_images/tramway_collector_vignette.jpg",
         "shortDescription": "Grand moment d'émotion, la première application de LupaDevStudio est publiée sur le Play Store !",
         "tags": [
-            "TC",
+            "Tramway Collector",
             "Android",
             "Sortie"
         ],
