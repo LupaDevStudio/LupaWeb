@@ -1,287 +1,515 @@
-@use '@angular/material' as mat;
+/* ==========================================================================
+   Design tokens
+   The two brand colours (pink #e51364, blue #4681b4) and their tints are
+   the original LupaDevStudio palette.
+   ========================================================================== */
 
-@include mat.core();
+:root {
+  /* Brand palette */
+  --pink: #e51364;
+  --pink-700: #de0e52;
+  --pink-100: #f7b8d1;
+  --pink-50: #fce3ec;
+  --blue: #4681b4;
+  --blue-900: #20518c;
+  --blue-700: #376ea4;
+  --blue-200: #a3c0da;
+  --blue-100: #c8d9e9;
+  --blue-50: #e9f0f6;
 
-// Define the two main colors
-$lupa-pink: rgba(229, 19, 100);
-$lupa-blue: rgba(70, 129, 180);
+  /* Neutrals */
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --ink: #1b2a3d;
+  --ink-soft: #55657a;
+  --line: #e2e8f0;
 
-// Define the blue palette pour Lupa
-$lupa-blue-palette: (
-  50 : #e9f0f6,
-  100 : #c8d9e9,
-  200 : #a3c0da,
-  300 : #7ea7cb,
-  400 : #6294bf,
-  500 : #4681b4,
-  600 : #3f79ad,
-  700 : #376ea4,
-  800 : #2f649c,
-  900 : #20518c,
-  A100 : #c9e0ff,
-  A200 : #96c2ff,
-  A400 : #63a5ff,
-  A700 : #4997ff,
-  contrast: (50 : #000000,
-    100 : #000000,
-    200 : #000000,
-    300 : #000000,
-    400 : #000000,
-    500 : #ffffff,
-    600 : #ffffff,
-    700 : #ffffff,
-    800 : #ffffff,
-    900 : #ffffff,
-    A100 : #000000,
-    A200 : #000000,
-    A400 : #000000,
-    A700 : #000000,
-  )
-);
+  /* Semantic colours, redefined by the dark theme */
+  --heading: var(--blue-900);
+  --pink-text: var(--pink);
+  --blue-text: var(--blue);
+  --header-bg: rgb(255 255 255 / 0.82);
+  --footer-bg: var(--blue-900);
+  --contrast-bg: #1b2a3d;
+  --frame: #ffffff;
+  --hero-veil: rgb(255 255 255 / 0.55);
+  --shadow-color: 32 81 140;
+  color-scheme: light;
 
-// Define the pink palette pour Lupa
-$lupa-pink-palette: (
-  50 : #fce3ec,
-  100 : #f7b8d1,
-  200 : #f289b2,
-  300 : #ed5a93,
-  400 : #e9367b,
-  500 : #e51364,
-  600 : #e2115c,
-  700 : #de0e52,
-  800 : #da0b48,
-  900 : #d30636,
-  A100 : #fffcfc,
-  A200 : #ffc9d3,
-  A400 : #ff96a9,
-  A700 : #ff7c95,
-  contrast: (50 : #000000,
-    100 : #000000,
-    200 : #000000,
-    300 : #000000,
-    400 : #ffffff,
-    500 : #ffffff,
-    600 : #ffffff,
-    700 : #ffffff,
-    800 : #ffffff,
-    900 : #ffffff,
-    A100 : #000000,
-    A200 : #000000,
-    A400 : #000000,
-    A700 : #000000,
-  )
-);
+  /* Typography */
+  --font-display: 'Fredoka', 'Nunito Sans', system-ui, sans-serif;
+  --font-body: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-$my-primary: mat.define-palette($lupa-blue-palette);
-$my-accent: mat.define-palette($lupa-pink-palette);
+  /* Shapes & effects */
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.06), 0 4px 14px rgb(var(--shadow-color) / 0.07);
+  --shadow-md: 0 2px 6px rgb(var(--shadow-color) / 0.06), 0 12px 32px rgb(var(--shadow-color) / 0.1);
+  --shadow-lg: 0 4px 10px rgb(var(--shadow-color) / 0.08), 0 24px 48px rgb(var(--shadow-color) / 0.16);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-$my-theme: mat.define-light-theme((color: (primary: $my-primary,
-        accent: $my-accent,
-      ),
-      typography: mat.define-typography-config(),
-      density: 0,
-    ));
+  /* Layout */
+  --header-height: 4.5rem;
+  --container: 72rem;
+}
 
-@include mat.all-component-themes($my-theme);
+/* Dark theme: a navy derived from the brand blue, with the lighter tints of
+   the original palette (#ed5a93, #7ea7cb) for readable accents. */
+@mixin dark-theme {
+  --pink-100: #6b1d42;
+  --pink-50: #3b1528;
+  --blue-700: #a3c0da;
+  --blue-200: #33567a;
+  --blue-100: #20374f;
+  --blue-50: #18293d;
 
-html,
-body {
-  height: 100%;
-  // background-color: $lupa-blue;
+  --bg: #0e1824;
+  --surface: #162536;
+  --ink: #e4ecf5;
+  --ink-soft: #9cb0c6;
+  --line: #253a52;
+
+  --heading: #eef4fa;
+  --pink-text: #ed5a93;
+  --blue-text: #7ea7cb;
+  --header-bg: rgb(14 24 36 / 0.8);
+  --footer-bg: #0a131e;
+  --contrast-bg: #070e17;
+  --frame: #22364d;
+  --hero-veil: rgb(14 24 36 / 0.6);
+  --shadow-color: 0 0 0;
+  color-scheme: dark;
+}
+
+:root[data-theme='dark'] {
+  @include dark-theme;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark-theme;
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  padding: 0px;
-  overflow-x: hidden;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
 
-//////////////////////
-/// Global theming ///
-//////////////////////
-
-:root {
-  @media (min-width:800px) {
-    --center-width: 800px;
-    --center-min-width: 700px;
-  }
-
-  @media (max-width:800px) {
-    --center-width: 92%;
-    --center-min-width: 92%;
-  }
-
-  --title-bar-height: 4em;
-  --foot-bar-height:6em;
-
-  --center-padding : 0 4% 4em 4%;
-
-  --content-height : height: max(100%, calc(100vh - var(--foot-bar-height) - var(--title-bar-height)));
+h1,
+h2,
+h3 {
+  color: var(--heading);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
-.background-image {
-  position: absolute;
-  width: 100%;
-  top: 0%;
-  height: 100%;
-  z-index: -1;
+h1 {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
 }
 
-.main-div {
-  display: flex;
-  flex-direction: row;
-  height: 100%;
+h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
 }
 
-.main-title {
-  font-size: 30px;
-  font-weight: bold;
-  padding-bottom: 0.30cm;
-  line-height: normal;
-  align-self: center;
-  text-align: center;
-  padding-top: 1em;
-  color: $lupa-blue;
-}
-
-.introduction-sentence {
-  font-style: italic;
-  align-self: center;
-  font-size: 18px;
-  margin-top: 20px;
-  margin-bottom: 15px;
-  text-align: center;
-}
-
-.div-side {
-  width: 25%;
-  background-color: #e6e6e6;
-  outline: none;
-  position: relative;
-  opacity: 50%;
-}
-
-.div-side-too-small {
-  height: var(--content-height);
-}
-
-.middle-div {
-  display: flex;
-  flex-direction: column;
-  background-color: white;
-  box-shadow: 0px -5px 10px rgba(0, 0, 0, 0.816);
-  height: var(--content-height);
-  z-index: 1;
-  padding: var(--center-padding);
-  width: var(--center-width);
-  min-width: var(--center-min-width);
-}
-
-div.separator {
-  background-color: $lupa-blue;
-  margin-bottom: 0.3cm;
-  height: 3px;
-  width: 100%;
-}
-
-p.title {
-  font-size: 22px;
-  font-weight: bold;
-  margin-bottom: 0.25cm;
-  color: $lupa-blue;
-}
-
-p.content {
-  font-size: 14px;
-}
-
-.download-button {
-  width: fit-content;
-  margin-bottom: 15px;
-  align-self: center;
-}
-
-.content {
-  text-align: justify;
-}
-
-////////////
-/// NEWS ///
-////////////
-
-.all-news {
+img {
+  max-width: 100%;
   height: auto;
 }
 
-.all-news li {
-  display: flex;
-  margin-top: 30px;
+a {
+  color: var(--pink-text);
 }
 
-.div-news {
+b,
+strong {
+  font-weight: 700;
+}
+
+::selection {
+  background: var(--pink-100);
+}
+
+:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -10rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--pink);
+  color: #fff;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ==========================================================================
+   Layout helpers
+   ========================================================================== */
+
+.container {
   width: 100%;
-  flex-wrap: wrap;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+.container--narrow {
+  max-width: 50rem;
+}
+
+.section {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+
+.section--tight {
+  padding-top: 2rem;
+}
+
+.section--tinted {
+  background: linear-gradient(180deg, var(--blue-50), var(--bg));
+}
+
+.section-head {
   display: flex;
-  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+}
+
+.section-head h2 {
+  margin: 0.35rem 0 0;
+}
+
+.section-head--center {
+  justify-content: center;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.grid--3 {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+
+.page-hero {
+  padding: clamp(3rem, 7vw, 5rem) 0 clamp(2rem, 4vw, 3rem);
+  background: linear-gradient(180deg, var(--blue-50), var(--bg));
+}
+
+.page-hero h1 {
+  margin: 0.5rem 0 0.75rem;
+}
+
+.page-hero .lead {
+  max-width: 42rem;
+}
+
+/* ==========================================================================
+   Typography helpers
+   ========================================================================== */
+
+.eyebrow {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-around;
-  margin-bottom: 1.5em;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--pink-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.image-vignette {
-  min-width: 15em;
-  padding-left: 1em;
-  background-color: $lupa-blue;
-  height: 200px;
-
-  @media (max-width:800px) {
-    height: 10em;
-  }
+.eyebrow::before {
+  content: '';
+  width: 1.5rem;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
 }
 
+.lead {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(1.1rem, 2vw, 1.25rem);
+}
 
-.news-description {
+.prose p {
+  margin: 0 0 1rem;
+}
+
+.prose h3 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.prose h3:first-child {
+  margin-top: 0;
+}
+
+.prose ul {
+  padding-left: 1.25rem;
+}
+
+.prose li::marker {
+  color: var(--pink-text);
+}
+
+.link-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.link-more app-icon {
+  transition: transform 0.2s var(--ease);
+}
+
+.link-more:hover app-icon {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--primary {
+  background: var(--pink);
+  color: #fff;
+  box-shadow: 0 8px 20px rgb(229 19 100 / 0.3);
+}
+
+.btn--primary:hover {
+  background: var(--pink-700);
+  box-shadow: 0 12px 26px rgb(229 19 100 / 0.38);
+}
+
+.btn--ghost {
+  border-color: var(--blue-200);
+  background: var(--surface);
+  color: var(--heading);
+}
+
+.btn--ghost:hover {
+  border-color: var(--blue);
+}
+
+.btn--light {
+  background: #fff;
+  color: #20518c;
+}
+
+.btn--light:hover {
+  background: var(--pink);
+  color: #fff;
+}
+
+.chips {
   display: flex;
-  flex-direction: column;
-  min-width: 15em;
-  line-height: normal;
-  width: 50%;
-  align-self: flex-start;
-
-  @media (max-width:600px) {
-    width: 100%;
-  }
-
-}
-
-.image-link:hover {
-  opacity: 75%;
-}
-
-p.name {
-  font-size: 25px;
-  font-weight: bold;
-  margin-top: 5px;
-  margin-bottom: 10px;
-  color: $lupa-pink;
-  text-align: left;
-}
-
-p.date {
-  font-size: 14px;
-  font-style: italic;
-}
-
-p.description {
-  font-size: 16px;
-}
-
-.tags {
-  display: flex;
-  flex-direction: row;
   flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 0.5em;
-  margin-bottom: 1em;
+  gap: 0.4rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blue-50);
+  color: var(--blue-700);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.chip--solid {
+  background: var(--surface);
+  color: var(--heading);
+  box-shadow: var(--shadow-sm);
+}
+
+.chip--button,
+a.chip {
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.chip--button:hover,
+a.chip:hover {
+  background: var(--pink);
+  color: #fff;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.filters__icon {
+  margin-right: 0.25rem;
+  color: var(--ink-soft);
+  font-size: 1.2rem;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.filter span {
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background: var(--blue-50);
+  color: var(--blue-700);
+  font-size: 0.8rem;
+}
+
+.filter:hover {
+  border-color: var(--blue-200);
+}
+
+.filter.active {
+  border-color: var(--pink);
+  background: var(--pink);
+  color: #fff;
+}
+
+.filter.active span {
+  background: rgb(255 255 255 / 0.25);
+  color: #fff;
+}
+
+/* Loading placeholders */
+.skeleton {
+  border-radius: var(--radius-lg);
+  background: linear-gradient(90deg, var(--blue-50) 25%, var(--surface) 50%, var(--blue-50) 75%) 0 0 / 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.skeleton--card {
+  height: 22rem;
+}
+
+.skeleton--hero {
+  height: 26rem;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Scroll-driven reveal, as a progressive enhancement. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
