@@ -171,6 +171,20 @@ dd {
   flex-direction: column;
 }
 
+.info__privacy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.info__privacy:hover {
+  color: var(--pink-text);
+}
+
 @media (max-width: 960px) {
   .layout {
     grid-template-columns: 1fr;

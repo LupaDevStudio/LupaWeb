@@ -6,19 +6,20 @@ const SITE_URL = 'https://lupadevstudio.com';
 const OUTPUT = 'dist/webapp';
 const manifest = join(OUTPUT, 'prerendered-routes.json');
 
-const routes = Object.keys(JSON.parse(readFileSync(manifest, 'utf8')).routes);
-const english = routes.filter((route) => !/^\/fr(\/|$)/.test(route));
+const routes = new Set(Object.keys(JSON.parse(readFileSync(manifest, 'utf8')).routes));
 
 const urlOf = (route) => `${SITE_URL}${route === '/' ? '' : route}`;
-const entries = english.map((route) => {
-  const french = route === '/' ? '/fr' : `/fr${route}`;
-  const alternates = [
-    `    <xhtml:link rel="alternate" hreflang="en" href="${urlOf(route)}"/>`,
-    `    <xhtml:link rel="alternate" hreflang="fr" href="${urlOf(french)}"/>`,
-  ].join('\n');
-  return [route, french]
-    .map((url) => `  <url>\n    <loc>${urlOf(url)}</loc>\n${alternates}\n  </url>`)
-    .join('\n');
+const isFrench = (route) => /^\/fr(\/|$)/.test(route);
+const toEnglish = (route) => route.replace(/^\/fr/, '') || '/';
+const toFrench = (route) => (route === '/' ? '/fr' : `/fr${route}`);
+
+const entries = [...routes].map((route) => {
+  const versions = { en: isFrench(route) ? toEnglish(route) : route, fr: isFrench(route) ? route : toFrench(route) };
+  // Only list the language versions that were actually prerendered.
+  const alternates = Object.entries(versions)
+    .filter(([, url]) => routes.has(url))
+    .map(([lang, url]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${urlOf(url)}"/>`);
+  return `  <url>\n    <loc>${urlOf(route)}</loc>\n${alternates.join('\n')}\n  </url>`;
 });
 
 writeFileSync(
@@ -28,4 +29,4 @@ writeFileSync(
 writeFileSync(join(OUTPUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 // The manifest is only useful for this script.
 rmSync(manifest);
-console.log(`Sitemap generated with ${english.length * 2} URLs.`);
+console.log(`Sitemap generated with ${entries.length} URLs.`);
