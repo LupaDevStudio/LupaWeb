@@ -1,0 +1,129 @@
+@if (game(); as game) {
+  <header class="hero" [style.--hero-image]="'url(' + game.bannerSource + ')'">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <nav class="breadcrumb" [attr.aria-label]="'common.breadcrumb' | t">
+          <a [routerLink]="'/applications' | localize">{{ 'nav.games' | t }}</a>
+          <app-icon name="chevron-right" />
+          <span aria-current="page">{{ game.name }}</span>
+        </nav>
+        <h1>{{ game.name }}</h1>
+        <p class="lead">{{ game.introductionSentence }}</p>
+        <div class="chips">
+          @for (platform of game.platforms; track platform) {
+            <span class="chip chip--solid"><app-icon name="smartphone" />{{ platform }}</span>
+          }
+          <span class="chip chip--solid"><app-icon name="calendar" />{{ game.date }}</span>
+        </div>
+        <app-store-buttons [game]="game" class="hero__stores" />
+      </div>
+      <div class="hero__banner">
+        <img [src]="game.bannerSource" [alt]="game.name" width="1024" height="512" />
+      </div>
+    </div>
+  </header>
+
+  <div class="container layout">
+    <div class="main">
+      <section>
+        <h2 class="block-title"><app-icon name="book" />{{ 'game.story' | t }}</h2>
+        <div class="prose">
+          @for (block of story(); track $index) {
+            @if (block.kind === 'heading') {
+              <h3>{{ block.text }}</h3>
+            } @else {
+              <p>{{ block.text }}</p>
+            }
+          }
+        </div>
+      </section>
+
+      @if (game.trailerId) {
+        <section>
+          <h2 class="block-title"><app-icon name="play" />{{ 'game.trailer' | t }}</h2>
+          <app-youtube-embed [videoId]="game.trailerId" [title]="game.name" />
+        </section>
+      }
+
+      @if (game.displayImages?.length) {
+        <section>
+          <h2 class="block-title"><app-icon name="sparkles" />{{ 'game.screenshots' | t }}</h2>
+          <app-screenshot-gallery
+            [images]="game.displayImages!"
+            [orientation]="game.displayImagesOrientation"
+            [alt]="game.name"
+          />
+        </section>
+      }
+    </div>
+
+    <aside class="aside">
+      <div class="info">
+        <h2>{{ 'game.info' | t }}</h2>
+        <dl>
+          <div>
+            <dt><app-icon name="calendar" />{{ 'game.releaseDate' | t }}</dt>
+            <dd>{{ game.date }}</dd>
+          </div>
+          <div>
+            <dt><app-icon name="smartphone" />{{ 'game.platforms' | t }}</dt>
+            <dd>{{ game.platforms.join(', ') }}</dd>
+          </div>
+          <div>
+            <dt><app-icon name="languages" />{{ 'game.languages' | t }}</dt>
+            <dd>{{ game.languages.join(', ') }}</dd>
+          </div>
+          @if (game.pegi_image) {
+            <div>
+              <dt><app-icon name="shield" />{{ 'game.age' | t }}</dt>
+              <dd><img [src]="game.pegi_image" alt="PEGI" class="pegi" width="48" height="58" /></dd>
+            </div>
+          }
+        </dl>
+        <h3>{{ 'game.download' | t }}</h3>
+        <p class="info__hint">{{ game.installation }}</p>
+        <app-store-buttons [game]="game" class="info__stores" />
+      </div>
+    </aside>
+  </div>
+
+  @if (news().length) {
+    <section class="section section--tinted">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">{{ game.name }}</p>
+            <h2>{{ 'game.news' | t }}</h2>
+          </div>
+        </header>
+        <div class="grid grid--3">
+          @for (item of news(); track item.id) {
+            <app-news-card [news]="item" class="reveal" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <section class="section container">
+    <header class="section-head">
+      <div>
+        <p class="eyebrow">{{ 'game.moreEyebrow' | t }}</p>
+        <h2>{{ 'game.more' | t }}</h2>
+      </div>
+      <a [routerLink]="'/applications' | localize" class="link-more">
+        {{ 'home.games.all' | t: { n: (otherGames().length + 1) } }}
+        <app-icon name="arrow-right" />
+      </a>
+    </header>
+    <div class="grid grid--3">
+      @for (other of otherGames(); track other.id) {
+        <app-game-card [game]="other" class="reveal" />
+      }
+    </div>
+  </section>
+} @else if (loading()) {
+  <div class="container section"><div class="skeleton skeleton--hero"></div></div>
+} @else {
+  <app-not-found />
+}

@@ -7,29 +7,49 @@ This is the code used for the LupaDevStudio's website available at the url : [lu
 
 ## Requirements
 
-This website is built with angular, to install it, use the command : `npm install -g @angular/cli`
-
-*You might need to use sudo.*
+The website is built with [Angular](https://angular.dev) 22 and requires Node.js 22.22 or later (see `.nvmrc`).
 
 ## Install
 
-To install the website for the first time, use the command : `npm install`
+To install the dependencies, use the command : `npm install`
 
 ## Testing
 
-To run the script locally, use the command : `ng serve`
-
-When running locally, open [localhost:4200](http://localhost:4200) to preview the website.
-
-## Develop
-
-### Create a new component
-
-To create a new component, use the command : `ng g c <name of the component>`
+- To run the website locally, use the command : `npm start`, then open [localhost:4200](http://localhost:4200).
+- To run the unit tests, use the command : `npm test`
 
 ## Build
 
-To build the website, use the command : `npm run build`
+To build the website, use the command : `npm run build`. The output is written to `dist/webapp`, which is the folder published by Netlify (see `netlify.toml`).
+
+Every page (in both languages, including each game and news page) is prerendered to static HTML at build time, for search engines and faster first display. The build also generates `sitemap.xml` and `robots.txt` (see `scripts/generate-sitemap.mjs`). New games and news are prerendered automatically from the content files.
+
+## Languages and theme
+
+- English pages have no prefix (`/applications/geozzle`), French pages are under `/fr` (`/fr/applications/geozzle`). A French-speaking visitor is redirected to the French pages on their first visit; the language chosen with the switch is remembered.
+- The site follows the light or dark theme of the system; the visitor can override it with the button of the header. The colours of both themes are defined in `src/styles.scss`.
+
+## Project structure
+
+- `src/app/core` : services (translations, content loading, page titles, theme) and data models.
+- `src/app/app.routes.server.ts` : the list of prerendered routes.
+- `src/app/layout` : header and footer.
+- `src/app/shared` : reusable components (cards, store buttons, trailer, screenshot gallery, icons).
+- `src/app/pages` : one component per page.
+- `src/styles.scss` : design tokens (colours, fonts, shadows) and global styles.
+
+## Edit the content
+
+All the editorial content lives in JSON files, one per language, so no code change is needed to publish a game or a news.
+
+The content files are bundled with the application, so a change needs a new build to appear on the site.
+
+- `src/assets/content/app-content-<lang>.json` : the games, in display order (most recent first).
+- `src/assets/content/news-content-<lang>.json` : the news, in display order (most recent first).
+- `src/assets/content/legal-content-<lang>.json` : the legal information.
+- `src/assets/i18n/<lang>.json` : the texts of the interface.
+
+In a game's `storyDescription`, empty strings are ignored and short lines without final punctuation are displayed as subheadings.
 
 ## License
 
