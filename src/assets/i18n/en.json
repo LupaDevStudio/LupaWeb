@@ -61,7 +61,7 @@
   "games.filter": "Filter by platform",
 
   "game.seoTitle": "{game} – {platforms} game",
-  "game.story": "Story",
+  "game.description": "Description",
   "game.trailer": "Trailer",
   "game.playTrailer": "Play the trailer",
   "game.screenshots": "Screenshots",
