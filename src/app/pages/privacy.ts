@@ -6,6 +6,7 @@ import { I18nService } from '../core/i18n.service';
 import { CONTACT_EMAIL } from '../core/links';
 import { LocalizePipe } from '../core/localize.pipe';
 import { SeoService } from '../core/seo.service';
+import { breadcrumb } from '../core/structured-data';
 import { TranslatePipe } from '../core/translate.pipe';
 import { Icon } from '../shared/icon';
 import { NotFound } from './not-found';
@@ -149,11 +150,21 @@ export class Privacy {
     const i18n = inject(I18nService);
     effect(() => {
       const game = this.game();
-      if (game && this.policy()) {
-        seo.update(`${i18n.t('privacy.title')} – ${game.name}`, i18n.t('privacy.description', { game: game.name }));
-      } else if (!this.loading()) {
-        seo.update(i18n.t('notFound.title'));
-      }
+      if (!game || !this.policy()) return;
+      const gamePath = i18n.path(`/applications/${game.id}`);
+      seo.update({
+        title: `${i18n.t('privacy.title')} – ${game.name}`,
+        description: i18n.t('privacy.description', { game: game.name }),
+        image: game.bannerSource,
+        structuredData: [
+          breadcrumb([
+            { name: i18n.t('nav.home'), path: i18n.path('/') },
+            { name: i18n.t('nav.games'), path: i18n.path('/applications') },
+            { name: game.name, path: gamePath },
+            { name: i18n.t('privacy.title'), path: `${gamePath}/privacy` },
+          ]),
+        ],
+      });
     });
   }
 }

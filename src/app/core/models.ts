@@ -46,7 +46,7 @@ export interface LegalContent {
   Licenses: string;
 }
 
-/** A block of a game story: either a small heading or a paragraph. */
+/** A block of a game description: either a small heading or a paragraph. */
 export interface StoryBlock {
   kind: 'heading' | 'paragraph';
   text: string;

@@ -14,6 +14,7 @@
   "common.next": "Next",
   "common.close": "Close",
   "common.all": "All",
+  "common.and": "and",
   "common.breadcrumb": "Breadcrumb",
 
   "store.availableOn": "Get it on",
@@ -59,7 +60,8 @@
   "games.lead": "Puzzle, geography, strategy, adventure… Discover every game imagined by LupaDevStudio.",
   "games.filter": "Filter by platform",
 
-  "game.story": "Story",
+  "game.seoTitle": "{game} – {platforms} game",
+  "game.description": "Description",
   "game.trailer": "Trailer",
   "game.playTrailer": "Play the trailer",
   "game.screenshots": "Screenshots",
@@ -96,6 +98,7 @@
   "footer.madeWith": "Games made with passion",
 
   "legal.title": "Legal information",
+  "legal.description": "Legal information of the LupaDevStudio website: content ownership and program licenses.",
   "legal.websiteContent": "Website content",
   "legal.licenses": "Program licenses",
   "legal.contact": "For any question, you can write to us at",

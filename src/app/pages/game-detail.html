@@ -26,7 +26,7 @@
   <div class="container layout">
     <div class="main">
       <section>
-        <h2 class="block-title"><app-icon name="book" />{{ 'game.story' | t }}</h2>
+        <h2 class="block-title"><app-icon name="book" />{{ 'game.description' | t }}</h2>
         <div class="prose">
           @for (block of story(); track $index) {
             @if (block.kind === 'heading') {

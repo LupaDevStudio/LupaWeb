@@ -5,6 +5,7 @@ import { ContentService } from '../core/content.service';
 import { I18nService } from '../core/i18n.service';
 import { GITHUB_URL } from '../core/links';
 import { SeoService } from '../core/seo.service';
+import { organization, website } from '../core/structured-data';
 import { TranslatePipe } from '../core/translate.pipe';
 import { LocalizePipe } from '../core/localize.pipe';
 import { GameCard } from '../shared/game-card';
@@ -49,6 +50,12 @@ export class Home {
 
   constructor() {
     const seo = inject(SeoService);
-    effect(() => seo.update(this.i18n.t('home.seoTitle'), this.i18n.t('home.seoDescription')));
+    effect(() =>
+      seo.update({
+        title: this.i18n.t('home.seoTitle'),
+        description: this.i18n.t('home.seoDescription'),
+        structuredData: [organization(), website(this.i18n.lang(), this.i18n.path('/'))],
+      }),
+    );
   }
 }

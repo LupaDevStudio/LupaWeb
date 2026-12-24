@@ -1,6 +1,6 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, computed, effect, inject, signal } from '@angular/core';
-import { NavigationStart, Router } from '@angular/router';
+import { NavigationEnd, NavigationStart, Router } from '@angular/router';
 
 import { DataLoader } from './data.loader';
 import { Lang } from './models';
@@ -37,12 +37,17 @@ export class I18nService {
   readonly supported = SUPPORTED_LANGS;
   readonly lang = signal<Lang>(DEFAULT_LANG);
 
+  /** Path of the current page, without query string. */
+  private readonly currentPath = signal('/');
+
   private readonly dictionary = computed(() => this.loader.data()[this.lang()]?.dictionary ?? {});
 
   constructor() {
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationStart) {
         this.use(langFromUrl(event.url));
+      } else if (event instanceof NavigationEnd) {
+        this.currentPath.set(event.urlAfterRedirects.split(/[?#]/)[0] || '/');
       }
     });
     effect(() => {
@@ -73,13 +78,23 @@ export class I18nService {
     return navigator.language?.toLowerCase().startsWith('fr') ? 'fr' : null;
   }
 
-  /** Switch to another language, keeping the current page. */
-  switchTo(lang: Lang): void {
+  /** Path of the current page in another language. */
+  alternatePath(lang: Lang): string {
+    return withLang(stripLang(this.currentPath()), lang);
+  }
+
+  /** Save the language chosen by the visitor. */
+  remember(lang: Lang): void {
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch {
       // Ignore storage errors.
     }
+  }
+
+  /** Switch to another language, keeping the current page. */
+  switchTo(lang: Lang): void {
+    this.remember(lang);
     this.router.navigateByUrl(withLang(stripLang(this.router.url), lang));
   }
 

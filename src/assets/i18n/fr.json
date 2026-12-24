@@ -14,6 +14,7 @@
   "common.next": "Suivant",
   "common.close": "Fermer",
   "common.all": "Tous",
+  "common.and": "et",
   "common.breadcrumb": "Fil d'Ariane",
 
   "store.availableOn": "Disponible sur",
@@ -59,7 +60,8 @@
   "games.lead": "Puzzle, géographie, stratégie, aventure… Découvrez tous les jeux imaginés par LupaDevStudio.",
   "games.filter": "Filtrer par plateforme",
 
-  "game.story": "Histoire",
+  "game.seoTitle": "{game} – jeu {platforms}",
+  "game.description": "Description",
   "game.trailer": "Bande-annonce",
   "game.playTrailer": "Lire la bande-annonce",
   "game.screenshots": "Captures d'écran",
@@ -96,6 +98,7 @@
   "footer.madeWith": "Jeux faits avec passion",
 
   "legal.title": "Mentions légales",
+  "legal.description": "Mentions légales du site de LupaDevStudio : propriété des contenus et licences des programmes.",
   "legal.websiteContent": "Contenu du site web",
   "legal.licenses": "Licence des programmes",
   "legal.contact": "Pour toute question, vous pouvez nous écrire à",
