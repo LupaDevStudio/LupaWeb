@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { I18nService } from '../core/i18n.service';
+import { SeoService } from '../core/seo.service';
 import { TranslatePipe } from '../core/translate.pipe';
 import { LocalizePipe } from '../core/localize.pipe';
 import { Icon } from '../shared/icon';
@@ -61,4 +63,11 @@ import { Icon } from '../shared/icon';
     }
   `,
 })
-export class NotFound {}
+export class NotFound {
+  constructor() {
+    const seo = inject(SeoService);
+    const i18n = inject(I18nService);
+    // Unknown pages must not be indexed.
+    effect(() => seo.update({ title: i18n.t('notFound.title'), noindex: true }));
+  }
+}

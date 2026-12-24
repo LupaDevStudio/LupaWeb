@@ -1,5 +1,7 @@
-// Generate sitemap.xml and robots.txt from the routes prerendered by `ng build`.
-import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+// Post-build steps for Netlify:
+// - generate sitemap.xml and robots.txt from the routes prerendered by `ng build`;
+// - create 404.html, served by Netlify with a real 404 status for unknown URLs.
+import { copyFileSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const SITE_URL = 'https://lupadevstudio.com';
@@ -30,3 +32,7 @@ writeFileSync(join(OUTPUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: $
 // The manifest is only useful for this script.
 rmSync(manifest);
 console.log(`Sitemap generated with ${entries.length} URLs.`);
+
+// The client-side shell renders the "not found" page for any unknown URL.
+copyFileSync(join(OUTPUT, 'index.csr.html'), join(OUTPUT, '404.html'));
+console.log('404.html created.');

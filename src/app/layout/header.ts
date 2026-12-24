@@ -38,18 +38,20 @@ import { Icon } from '../shared/icon';
       </nav>
 
       <div class="actions">
-        <div class="lang" role="group" [attr.aria-label]="'nav.language' | t">
+        <nav class="lang" [attr.aria-label]="'nav.language' | t">
           @for (lang of i18n.supported; track lang) {
-            <button
-              type="button"
+            <a
+              [routerLink]="i18n.alternatePath(lang)"
               [class.active]="i18n.lang() === lang"
-              [attr.aria-pressed]="i18n.lang() === lang"
-              (click)="i18n.switchTo(lang)"
+              [attr.aria-current]="i18n.lang() === lang ? 'true' : null"
+              [attr.hreflang]="lang"
+              [attr.lang]="lang"
+              (click)="i18n.remember(lang)"
             >
               {{ lang.toUpperCase() }}
-            </button>
+            </a>
           }
-        </div>
+        </nav>
         <button
           type="button"
           class="round"
@@ -151,7 +153,7 @@ import { Icon } from '../shared/icon';
       border-radius: 999px;
       background: var(--blue-50);
     }
-    .lang button {
+    .lang a {
       padding: 0.35rem 0.7rem;
       border: 0;
       border-radius: 999px;
@@ -161,9 +163,10 @@ import { Icon } from '../shared/icon';
       font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.04em;
+      text-decoration: none;
       cursor: pointer;
     }
-    .lang button.active {
+    .lang a.active {
       background: var(--blue);
       color: #fff;
     }

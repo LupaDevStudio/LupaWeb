@@ -22,7 +22,7 @@ To install the dependencies, use the command : `npm install`
 
 To build the website, use the command : `npm run build`. The output is written to `dist/webapp`, which is the folder published by Netlify (see `netlify.toml`).
 
-Every page (in both languages, including each game and news page) is prerendered to static HTML at build time, for search engines and faster first display. The build also generates `sitemap.xml` and `robots.txt` (see `scripts/generate-sitemap.mjs`). New games and news are prerendered automatically from the content files.
+Every page (in both languages, including each game and news page) is prerendered to static HTML at build time, for search engines and faster first display. The build also generates `sitemap.xml`, `robots.txt` and `404.html` (see `scripts/postbuild.mjs`). Each page declares its canonical URL, its language versions (`hreflang`), its Open Graph image and schema.org structured data (organisation, games, articles, breadcrumbs). There is no catch-all rewrite on Netlify: unknown URLs get a real 404 status. New games and news are prerendered automatically from the content files.
 
 ## Languages and theme
 

@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { ContentService } from '../core/content.service';
 import { I18nService } from '../core/i18n.service';
 import { SeoService } from '../core/seo.service';
+import { breadcrumb } from '../core/structured-data';
 import { collectTags } from '../core/story';
 import { TranslatePipe } from '../core/translate.pipe';
 import { Icon } from '../shared/icon';
@@ -93,7 +94,18 @@ export class NewsList {
   constructor() {
     const seo = inject(SeoService);
     const i18n = inject(I18nService);
-    effect(() => seo.update(i18n.t('news.title'), i18n.t('news.lead')));
+    effect(() =>
+      seo.update({
+        title: i18n.t('news.title'),
+        description: i18n.t('news.lead'),
+        structuredData: [
+          breadcrumb([
+            { name: i18n.t('nav.home'), path: i18n.path('/') },
+            { name: i18n.t('nav.news'), path: i18n.path('/news') },
+          ]),
+        ],
+      }),
+    );
   }
 
   protected selectTag(tag: string | null): void {
