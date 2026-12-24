@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { ContentService } from '../core/content.service';
 import { I18nService } from '../core/i18n.service';
 import { SeoService } from '../core/seo.service';
+import { article, breadcrumb } from '../core/structured-data';
 import { TranslatePipe } from '../core/translate.pipe';
 import { LocalizePipe } from '../core/localize.pipe';
 import { Icon } from '../shared/icon';
@@ -44,11 +45,22 @@ export class NewsDetail {
     const i18n = inject(I18nService);
     effect(() => {
       const news = this.news();
-      if (news) {
-        seo.update(news.name, news.shortDescription);
-      } else if (!this.loading()) {
-        seo.update(i18n.t('notFound.title'));
-      }
+      if (!news) return;
+      const path = i18n.path(`/news/${news.id}`);
+      seo.update({
+        title: news.name,
+        description: news.shortDescription,
+        image: news.vignetteSource,
+        type: 'article',
+        structuredData: [
+          article(news, path, i18n.lang()),
+          breadcrumb([
+            { name: i18n.t('nav.home'), path: i18n.path('/') },
+            { name: i18n.t('nav.news'), path: i18n.path('/news') },
+            { name: news.name, path },
+          ]),
+        ],
+      });
     });
   }
 }

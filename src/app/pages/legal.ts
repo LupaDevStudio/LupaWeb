@@ -76,6 +76,6 @@ export class Legal {
   constructor() {
     const seo = inject(SeoService);
     const i18n = inject(I18nService);
-    effect(() => seo.update(i18n.t('legal.title')));
+    effect(() => seo.update({ title: i18n.t('legal.title'), description: i18n.t('legal.description') }));
   }
 }

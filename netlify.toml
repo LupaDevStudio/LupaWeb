@@ -5,8 +5,37 @@ publish = "dist/webapp"
 [build.environment]
 NODE_VERSION = "22"
 
+# Every page is prerendered: unknown URLs are answered by 404.html with a real
+# 404 status (no catch-all rewrite, which would return "soft 404" pages).
+
+# Short aliases of the games pages.
 [[redirects]]
-from = "/*"
-to = "/index.csr.html"
-status = 200
-force = false
+from = "/games"
+to = "/applications"
+status = 301
+
+[[redirects]]
+from = "/games/*"
+to = "/applications/:splat"
+status = 301
+
+[[redirects]]
+from = "/fr/games"
+to = "/fr/applications"
+status = 301
+
+[[redirects]]
+from = "/fr/games/*"
+to = "/fr/applications/:splat"
+status = 301
+
+# The client-side shells must never be indexed.
+[[headers]]
+for = "/index.csr.html"
+[headers.values]
+X-Robots-Tag = "noindex"
+
+[[headers]]
+for = "/404.html"
+[headers.values]
+X-Robots-Tag = "noindex"

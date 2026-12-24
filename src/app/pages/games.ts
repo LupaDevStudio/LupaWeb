@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } 
 import { ContentService } from '../core/content.service';
 import { I18nService } from '../core/i18n.service';
 import { SeoService } from '../core/seo.service';
+import { breadcrumb } from '../core/structured-data';
 import { TranslatePipe } from '../core/translate.pipe';
 import { GameCard } from '../shared/game-card';
 
@@ -73,6 +74,17 @@ export class Games {
   constructor() {
     const seo = inject(SeoService);
     const i18n = inject(I18nService);
-    effect(() => seo.update(i18n.t('games.title'), i18n.t('games.lead')));
+    effect(() =>
+      seo.update({
+        title: i18n.t('games.title'),
+        description: i18n.t('games.lead'),
+        structuredData: [
+          breadcrumb([
+            { name: i18n.t('nav.home'), path: i18n.path('/') },
+            { name: i18n.t('nav.games'), path: i18n.path('/applications') },
+          ]),
+        ],
+      }),
+    );
   }
 }

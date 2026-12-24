@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { ContentService } from '../core/content.service';
 import { I18nService } from '../core/i18n.service';
 import { SeoService } from '../core/seo.service';
+import { breadcrumb, videoGame } from '../core/structured-data';
 import { toStoryBlocks } from '../core/story';
 import { TranslatePipe } from '../core/translate.pipe';
 import { LocalizePipe } from '../core/localize.pipe';
@@ -42,11 +43,22 @@ export class GameDetail {
     const i18n = inject(I18nService);
     effect(() => {
       const game = this.game();
-      if (game) {
-        seo.update(game.name, game.introductionSentence);
-      } else if (!this.loading()) {
-        seo.update(i18n.t('notFound.title'));
-      }
+      if (!game) return;
+      const platforms = game.platforms.join(` ${i18n.t('common.and')} `);
+      const path = i18n.path(`/applications/${game.id}`);
+      seo.update({
+        title: i18n.t('game.seoTitle', { game: game.name, platforms }),
+        description: game.introductionSentence,
+        image: game.bannerSource,
+        structuredData: [
+          videoGame(game, path),
+          breadcrumb([
+            { name: i18n.t('nav.home'), path: i18n.path('/') },
+            { name: i18n.t('nav.games'), path: i18n.path('/applications') },
+            { name: game.name, path },
+          ]),
+        ],
+      });
     });
   }
 }
